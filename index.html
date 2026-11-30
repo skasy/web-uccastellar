@@ -27,14 +27,9 @@
 
       <ul class="nav-menu" id="navMenu">
         <li class="nav-item">
-          <a href="#proxima-ruta" class="nav-link">Próxima Ruta</a>
-        </li>
-
-        <li class="nav-item">
           <a href="#salidas" class="nav-link">Salidas ▾</a>
           <div class="dropdown">
             <div class="dropdown-inner">
-              <a href="#salidas" data-open-tab="proximas">Próximas salidas</a>
               <a href="#salidas" data-open-tab="calendario">Calendario completo</a>
               <a href="#salidas" data-open-tab="camp26">Campeonato 2026</a>
               <a href="#fotos">Fotos y galería</a>
@@ -130,42 +125,17 @@
         <div class="tab-panel" id="calendario"><!-- se genera desde js/rutas-invierno.js --></div>
 
         <div class="tab-panel" id="camp26">
-          <div class="grid-3">
-            <div class="box">
+          <div class="championship-calendar">
+            <div class="championship-calendar-head">
               <div>
                 <span class="tag race">Campeonato 2026</span>
-                <h3>Etapa 1 · [Nombre Ruta]</h3>
-                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
+                <h3>Calendario del club</h3>
+                <p>Rutas y eventos importados del calendario de UC Castellar. Selecciona un día para consultar sus detalles.</p>
               </div>
-              <div class="metrics">
-                <div><strong>[88 km]</strong><span>Distancia</span></div>
-                <div><strong>[740 m]</strong><span>Desnivel</span></div>
-                <div><strong>[10 pts]</strong><span>Puntos</span></div>
-              </div>
+              <div class="calendar-source-note">Calendario sincronizado mediante archivo ICS</div>
             </div>
-            <div class="box">
-              <div>
-                <span class="tag race">Campeonato 2026</span>
-                <h3>Etapa 2 · [Nombre Ruta]</h3>
-                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
-              </div>
-              <div class="metrics">
-                <div><strong>[96 km]</strong><span>Distancia</span></div>
-                <div><strong>[910 m]</strong><span>Desnivel</span></div>
-                <div><strong>[12 pts]</strong><span>Puntos</span></div>
-              </div>
-            </div>
-            <div class="box">
-              <div>
-                <span class="tag race">Campeonato 2026</span>
-                <h3>Etapa 3 · [Nombre Ruta]</h3>
-                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
-              </div>
-              <div class="metrics">
-                <div><strong>[104 km]</strong><span>Distancia</span></div>
-                <div><strong>[1.050 m]</strong><span>Desnivel</span></div>
-                <div><strong>[15 pts]</strong><span>Puntos</span></div>
-              </div>
+            <div id="club-calendar" class="club-calendar" aria-live="polite">
+              <p class="sec-sub">Abre esta pestaña para cargar el calendario…</p>
             </div>
           </div>
         </div>
@@ -313,6 +283,8 @@
   <script src="js/clasificacion.js"></script>
   <script src="js/reglamento.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/campeonato-calendario-data.js"></script>
+  <script src="js/campeonato-calendario.js"></script>
   <script>
     (function () {
       const seccionReglamento = document.getElementById('reglamento-seccion');
@@ -362,6 +334,7 @@
       if (btnToggle) btnToggle.addEventListener('click', cargarYAbrirReglamento);
       if (btnCerrar) btnCerrar.addEventListener('click', cerrarReglamento);
     })();
+
   </script>
 </body>
 </html>
