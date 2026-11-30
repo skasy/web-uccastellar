@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0d10" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="UC Castellar" />
   <link rel="icon" type="image/png" href="img/logo/icono-192.png" />
   <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
   <title>UC Castellar | Unió Ciclista Castellar</title>
@@ -50,9 +46,9 @@
           <a href="#competicion" class="nav-link">Competición ▾</a>
           <div class="dropdown">
             <div class="dropdown-inner">
-              <a href="#competicion">Clasificación</a>
-              <a href="#competicion">Reglamento</a>
-              <a href="#normas-peloton">Normas y objetivos</a>
+              <a href="#competicion" id="nav-clasificacion">Clasificación</a>
+              <a href="#reglamento-seccion" id="nav-reglamento">Reglamento</a>
+              <a href="#normas-peloton">Normas del pelotón</a>
             </div>
           </div>
         </li>
@@ -208,28 +204,21 @@
       </div>
     </section>
 
-    <!-- 4. CLASIFICACIÓN, REGLAMENTO, NORMAS Y OBJETIVOS -->
+    <!-- 4. CLASIFICACIÓN, NORMAS Y REGLAMENTO -->
     <section id="competicion">
       <div class="container">
-        <h2 class="sec-title">Clasificación y Reglamento</h2>
-        <p class="sec-sub">Clasificación final del Campeonato de Cicloturismo 2026 y reglamento interno de la peña.</p>
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Clasificación y Normas</h2>
+            <p class="sec-sub">Clasificación del Campeonato de Cicloturismo 2026 y normas de seguridad en ruta.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-toggle-reglamento">Ver Reglamento</button>
+        </div>
 
         <div class="grid-2" style="margin-bottom: 24px;">
           <div class="table-wrap" id="clasificacion"><!-- se genera desde js/clasificacion.js --></div>
 
-          <div class="box">
-            <div>
-              <h3>Reglamento de la Peña</h3>
-              <p>
-                Criterios de puntuación por asistencia y kilometraje, bonificaciones de montaña,
-                uso obligatorio de equipación oficial en salidas puntuables y normas de convivencia.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" id="normas-peloton">
-          <div class="box">
+          <div class="box" id="normas-peloton">
             <div>
               <h3>Normas de pelotón y seguridad</h3>
               <p style="margin-bottom: 12px;">La competitividad empieza por el orden sobre el asfalto y el respeto a las normas de circulación.</p>
@@ -241,19 +230,15 @@
               </ul>
             </div>
           </div>
+        </div>
 
-          <div class="box">
-            <div>
-              <h3>Objetivos de temporada</h3>
-              <p style="margin-bottom: 12px;">Metas deportivas y sociales de UC Castellar durante todo el año.</p>
-              <ul class="checklist">
-                <li>Calendario de marchas cicloturistas y pruebas sociales de la zona.</li>
-                <li>Seguimiento de tramos de referencia y regularidad en el campeonato.</li>
-                <li>Crónicas rápidas tras cada jornada con fotos y datos de ruta.</li>
-                <li>Enlaces directos a tracks GPX y convocatorias semanales.</li>
-              </ul>
-            </div>
+        <!-- CUADRO DESPLEGABLE PARA EL REGLAMENTO DESDE js/reglamento.js -->
+        <div class="box" id="reglamento-seccion" hidden style="display: none; margin-top: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap;">
+            <h3 id="reglamento-titulo" style="margin: 0;">Reglamento Cicloturista UC Castellar</h3>
+            <button type="button" class="btn" id="btn-cerrar-reglamento">Cerrar ✕</button>
           </div>
+          <div id="reglamento-contenido"><!-- se carga desde js/reglamento.js --></div>
         </div>
       </div>
     </section>
@@ -326,13 +311,57 @@
 
   <script src="js/rutas-invierno.js"></script>
   <script src="js/clasificacion.js"></script>
+  <script src="js/reglamento.js"></script>
   <script src="js/main.js"></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js');
-      });
-    }
+    (function () {
+      const seccionReglamento = document.getElementById('reglamento-seccion');
+      const tituloReglamento = document.getElementById('reglamento-titulo');
+      const contenidoReglamento = document.getElementById('reglamento-contenido');
+      const navReglamento = document.getElementById('nav-reglamento');
+      const btnToggle = document.getElementById('btn-toggle-reglamento');
+      const btnCerrar = document.getElementById('btn-cerrar-reglamento');
+      const seccionCompeticion = document.getElementById('competicion');
+      let cargado = false;
+
+      function cargarYAbrirReglamento(e) {
+        if (e) e.preventDefault();
+        if (!seccionReglamento) return;
+
+        seccionReglamento.style.display = '';
+        seccionReglamento.hidden = false;
+
+        if (!cargado) {
+          if (typeof REGLAMENTO_DATA !== 'undefined') {
+            if (REGLAMENTO_DATA.titulo) {
+              tituloReglamento.textContent = REGLAMENTO_DATA.titulo;
+            }
+            const lista = REGLAMENTO_DATA.articulos
+              .map(art => `<li><strong>${art.numero}.</strong> ${art.texto}</li>`)
+              .join('');
+            contenidoReglamento.innerHTML = `<ul class="checklist">${lista}</ul>`;
+            cargado = true;
+          } else {
+            contenidoReglamento.innerHTML = '<p>No se encontró el archivo js/reglamento.js.</p>';
+          }
+        }
+
+        seccionReglamento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function cerrarReglamento() {
+        if (!seccionReglamento) return;
+        seccionReglamento.hidden = true;
+        seccionReglamento.style.display = 'none';
+        if (seccionCompeticion) {
+          seccionCompeticion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      if (navReglamento) navReglamento.addEventListener('click', cargarYAbrirReglamento);
+      if (btnToggle) btnToggle.addEventListener('click', cargarYAbrirReglamento);
+      if (btnCerrar) btnCerrar.addEventListener('click', cerrarReglamento);
+    })();
   </script>
 </body>
 </html>
