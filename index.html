@@ -15,6 +15,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+<style>
+.route-elevation-card{margin:22px 0 24px;padding:18px 20px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(0,0,0,.18)}
+.route-elevation-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}.route-elevation-head h3{margin:3px 0 0;font-size:1.15rem}.elevation-loading{font-size:.75rem;opacity:.6;padding-top:3px}.elevation-chart-wrap{position:relative;height:155px}.elevation-chart{width:100%;height:100%;display:block;overflow:visible}.elevation-area{fill:rgba(220,35,45,.18);stroke:none}.elevation-line{fill:none;stroke:currentColor;stroke-width:3;vector-effect:non-scaling-stroke}.elevation-cursor{stroke:currentColor;stroke-width:1;stroke-dasharray:4 4;opacity:.65;vector-effect:non-scaling-stroke}.elevation-tooltip{position:absolute;pointer-events:none;padding:6px 9px;border-radius:7px;background:#111;color:#fff;font-size:.75rem;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 5px 18px rgba(0,0,0,.25)}.elevation-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.elevation-stats div{padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}.elevation-stats span{display:block;font-size:.72rem;opacity:.65}.elevation-stats strong{display:block;margin-top:2px;font-size:.95rem}@media(max-width:600px){.route-elevation-card{padding:15px}.elevation-chart-wrap{height:125px}.elevation-stats{gap:7px}.elevation-stats strong{font-size:.88rem}}
+</style>
 </head>
 <body>
 
@@ -95,6 +100,29 @@
             <div class="spec-item"><span class="spec-label">Salida</span><span class="spec-value" id="nr-salida">—</span></div>
             <div class="spec-item"><span class="spec-label">Control de ida</span><span class="spec-value" id="nr-ci">—</span></div>
             <div class="spec-item"><span class="spec-label">Control de vuelta</span><span class="spec-value" id="nr-cv">—</span></div>
+          </div>
+
+          <div class="route-elevation-card" id="elevation-card">
+            <div class="route-elevation-head">
+              <div>
+                <span class="spec-label">PERFIL DE LA RUTA</span>
+                <h3>Desnivel</h3>
+              </div>
+              <span class="elevation-loading" id="elevation-loading">Cargando GPX…</span>
+            </div>
+            <div class="elevation-chart-wrap">
+              <svg id="elevation-profile" class="elevation-chart" viewBox="0 0 900 190" preserveAspectRatio="none" role="img" aria-label="Perfil de elevación de la ruta">
+                <path id="elevation-area" class="elevation-area" d=""></path>
+                <path id="elevation-line" class="elevation-line" d=""></path>
+                <line id="elevation-cursor" class="elevation-cursor" x1="0" y1="10" x2="0" y2="175" hidden></line>
+              </svg>
+              <div class="elevation-tooltip" id="elevation-tooltip" hidden></div>
+            </div>
+            <div class="elevation-stats">
+              <div><span>Desnivel +</span><strong id="elevation-gain">388 m</strong></div>
+              <div><span>Altitud máx.</span><strong id="elevation-max">23 m</strong></div>
+              <div><span>Altitud mín.</span><strong id="elevation-min">−3 m</strong></div>
+            </div>
           </div>
 
           <div class="btn-row">
@@ -587,5 +615,30 @@
       });
     }
   </script>
-  </body>
+  
+<script>
+(() => {
+  const url='gpx/invierno-2026/Benicull_.gpx';
+  const svg=document.getElementById('elevation-profile'), area=document.getElementById('elevation-area'), line=document.getElementById('elevation-line');
+  const cursor=document.getElementById('elevation-cursor'), tip=document.getElementById('elevation-tooltip'), loading=document.getElementById('elevation-loading');
+  if(!svg||!area||!line)return;
+  fetch(url).then(r=>{if(!r.ok)throw Error('GPX '+r.status);return r.text()}).then(xmlText=>{
+    const xml=new DOMParser().parseFromString(xmlText,'application/xml');
+    const nodes=[...xml.querySelectorAll('trkpt')];
+    const raw=nodes.map(n=>({lat:+n.getAttribute('lat'),lon:+n.getAttribute('lon'),ele:+(n.querySelector('ele')?.textContent||0)}));
+    if(raw.length<2)throw Error('Sin puntos');
+    const R=6371000, pts=[]; let km=0,gain=0;
+    for(let i=0;i<raw.length;i++){ if(i){const a=raw[i-1],b=raw[i],p1=a.lat*Math.PI/180,p2=b.lat*Math.PI/180,dp=(b.lat-a.lat)*Math.PI/180,dl=(b.lon-a.lon)*Math.PI/180; const q=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2; km+=2*R*Math.asin(Math.sqrt(q))/1000; if(b.ele>a.ele)gain+=b.ele-a.ele;} pts.push({km,ele:raw[i].ele});}
+    const maxPts=360, step=Math.max(1,Math.ceil(pts.length/maxPts)), data=pts.filter((_,i)=>i%step===0||i===pts.length-1);
+    const W=900,H=190,pad=10, min=Math.min(...data.map(p=>p.ele)), max=Math.max(...data.map(p=>p.ele)), span=Math.max(1,max-min);
+    const xy=data.map((p,i)=>[pad+(i/(data.length-1))*(W-2*pad),H-pad-(p.ele-min)/span*(H-2*pad)]);
+    const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    line.setAttribute('d',d); area.setAttribute('d',d+' L '+(W-pad)+' '+(H-pad)+' L '+pad+' '+(H-pad)+' Z');
+    document.getElementById('elevation-gain').textContent=Math.round(gain)+' m'; document.getElementById('elevation-max').textContent=Math.round(max)+' m'; document.getElementById('elevation-min').textContent=Math.round(min)+' m'; loading.textContent=Math.round(km*10)/10+' km · datos del GPX';
+    const show=e=>{const r=svg.getBoundingClientRect(), x=Math.max(0,Math.min(r.width,e.clientX-r.left)), pct=x/r.width, idx=Math.min(data.length-1,Math.round(pct*(data.length-1))), p=data[idx], svgX=pad+(idx/(data.length-1))*(W-2*pad); cursor.hidden=false; cursor.setAttribute('x1',svgX);cursor.setAttribute('x2',svgX);tip.hidden=false;tip.textContent=p.km.toFixed(1)+' km · '+p.ele.toFixed(0)+' m';tip.style.left=x+'px';tip.style.top=(e.clientY-r.top)+'px';};
+    svg.addEventListener('pointermove',show); svg.addEventListener('pointerleave',()=>{cursor.hidden=true;tip.hidden=true});
+  }).catch(e=>{loading.textContent='No se pudo cargar el GPX';console.error(e)});
+})();
+</script>
+</body>
 </html>
