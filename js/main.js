@@ -49,7 +49,7 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
     $('nr-titulo').innerHTML = 'Hasta la <span>próxima</span> temporada';
     $('nr-desc').textContent = 'Ya se han disputado todas las rutas de invierno. Pronto publicaremos el nuevo calendario.';
   }
-  if (R.aviso && hoy <= R.aviso.hasta) { $('aviso').textContent = R.aviso.texto; $('aviso').hidden = false; }
+  if (R.aviso && hoy <= R.aviso.hasta) { $('aviso').innerHTML = R.aviso.texto; $('aviso').hidden = false; }
 
   const numeradas = etapas.map((e, i) => ({ ...e, n: i + 1 }));
   const diaN = f => fechaDe(f).getDate();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uc-castellar-pwa-v1';
+const CACHE_NAME = 'uc-castellar-pwa-v2';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
