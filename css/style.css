@@ -813,14 +813,39 @@ button.calendar-day:hover { background: rgba(250,204,21,.1); border-color: rgba(
   .calendar-source-note { white-space: normal; }
 }
 
-/* Galería de fotografías de las salidas del club */
+/* Galería de fotografías: carrusel de tres en tres */
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.gallery-arrow {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary, #164f83);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.gallery-arrow:hover:not(:disabled) { transform: scale(1.06); }
+.gallery-arrow:disabled { opacity: .3; cursor: default; }
+.gallery-page { min-width: 76px; text-align: center; color: var(--muted, #aab2bd); font-size: .9rem; }
+.gallery-viewport { width: 100%; overflow: hidden; }
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 22px;
   align-items: stretch;
+  transition: transform .45s ease;
+  will-change: transform;
 }
 .gallery-card {
+  flex: 0 0 calc((100% - 44px) / 3);
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.09);
@@ -839,5 +864,11 @@ button.calendar-day:hover { background: rgba(250,204,21,.1); border-color: rgba(
 .gallery-caption p { margin: 0; color: var(--muted, #aab2bd); line-height: 1.55; }
 .gallery-card-note { display: flex; flex-direction: column; justify-content: center; min-height: 220px; text-align: center; background: linear-gradient(145deg, rgba(20,65,112,.95), rgba(11,13,16,.98)); }
 .gallery-note-mark { color: #f5c400; font: 800 4rem/1 'Barlow Condensed', sans-serif; }
-@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .gallery-grid { grid-template-columns: 1fr; gap: 16px; } .gallery-caption { padding: 14px 15px 16px; } }
+@media (max-width: 760px) {
+  .gallery-grid { gap: 12px; }
+  .gallery-card { flex-basis: calc((100% - 24px) / 3); }
+  .gallery-caption { padding: 10px 9px 12px; }
+  .gallery-caption h3 { font-size: .88rem; }
+  .gallery-caption p { font-size: .78rem; }
+  .gallery-arrow { width: 36px; height: 36px; }
+}

@@ -1,9 +1,12 @@
 {
+  "id": "./",
   "name": "UC Castellar | Unió Ciclista Castellar",
   "short_name": "UC Castellar",
-  "start_url": "/web-uccastellar/",
-  "scope": "/web-uccastellar/",
+  "description": "Web oficial de la Unió Ciclista Castellar",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b0d10",
   "theme_color": "#0b0d10",
   "icons": [

@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#0b0d10" />
   <link rel="icon" type="image/png" href="img/logo/icono-192.png" />
   <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="UC Castellar" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>UC Castellar | Unió Ciclista Castellar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +68,6 @@
             <div class="dropdown-inner">
               <a href="#club">Historia</a>
               <a href="#club">Sede social</a>
-              <a href="#club">Varios</a>
               <a href="#contacto">Contacto</a>
             </div>
           </div>
@@ -101,7 +104,7 @@
             <a href="#competicion" class="btn">Ver clasificación</a>
           </div>
           <p class="notice" id="aviso" hidden></p>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -148,7 +151,7 @@
         <h2 class="sec-title">Fotos y Galería</h2>
         <p class="sec-sub">Imágenes de nuestras salidas, puertos y almuerzos.</p>
 
-        <div class="gallery-grid">
+        <div class="gallery-controls" aria-label="Controles de la galería"><button class="gallery-arrow" type="button" id="gallery-prev" aria-label="Ver tres fotografías anteriores" disabled>‹</button><span class="gallery-page" id="gallery-page" aria-live="polite">1–3</span><button class="gallery-arrow" type="button" id="gallery-next" aria-label="Ver las siguientes tres fotografías">›</button></div><div class="gallery-viewport"><div class="gallery-grid" id="gallery-track">
           <article class="gallery-card"><img src="img/galeria/carlet-14-11-2026.jpg" alt="Grupo de la UC Castellar en Carlet" loading="lazy"><div class="gallery-caption"><h3>CARLET · 14/11/2026</h3><p>Esto es rapidez y lo demás tonterías</p></div></article>
           <article class="gallery-card"><img src="img/galeria/pobla-vallbona-07-11-2026.jpg" alt="Grupo de la UC Castellar en Pobla de Vallbona" loading="lazy"><div class="gallery-caption"><h3>POBLA DE VALLBONA · 07/11/2026</h3><p>La amenaza de lluvia no pudo con nosotros</p></div></article>
           <article class="gallery-card"><img src="img/galeria/alberique-17-10-2026.jpg" alt="Grupo de la UC Castellar en Alberique" loading="lazy"><div class="gallery-caption"><h3>ALBERIQUE · 17/10/2026</h3><p>La amenaza de lluvia no pudo con nosotros</p></div></article>
@@ -160,7 +163,6 @@
           <article class="gallery-card"><img src="img/galeria/pobla-llarga-18-07-2026.jpg" alt="Grupo de la UC Castellar en Pobla Llarga" loading="lazy"><div class="gallery-caption"><h3>POBLA LLARGA · 18/07/2026</h3><p></p></div></article>
           <article class="gallery-card"><img src="img/galeria/barraca-aguas-vivas-11-07-2026.jpg" alt="Grupo de la UC Castellar en Barraca de Aguas Vivas" loading="lazy"><div class="gallery-caption"><h3>BARRACA DE AGUAS VIVAS · 11/07/2026</h3><p>Se nota que las salidas ya no son tan exigentes y largas</p></div></article>
           <article class="gallery-card"><img src="img/galeria/sumacarcer-04-07-2026.jpg" alt="Grupo de la UC Castellar en Sumacàrcer" loading="lazy"><div class="gallery-caption"><h3>SUMACÀRCER · 04/07/2026</h3><p>Los Campeones</p></div></article>
-          <article class="gallery-card"><img src="img/galeria/siete-aguas-27-06-2026.jpg" alt="Grupo de ciclistas en la salida de Siete Aguas" loading="lazy"><div class="gallery-caption"><h3>27/06/2026</h3><p>Siete Aguas, mucho calor y pocos socios. 🥵</p></div></article>
           <article class="gallery-card"><img src="img/galeria/barx-20-junio.jpg" alt="Grupo de la UC Castellar en la salida hacia Barx" loading="lazy"><div class="gallery-caption"><h3>DÍA 20 · 07:00 · BARX · 140 KM</h3><p>Ida por Alzira, Barxeta y Pla de Corrals; vuelta por Simat y Cullera. Controles de ida en Alzira y vuelta en Cullera.</p></div></article>
           <article class="gallery-card gallery-card-note"><div class="gallery-note-mark">27</div><div class="gallery-caption"><h3>HOY SÍ, QUE SÍ</h3><p>27 ciclistas, una maravilla</p></div></article>
         </div>
@@ -186,7 +188,7 @@
               <h3>Normas de pelotón y seguridad</h3>
               <p style="margin-bottom: 12px;">La competitividad empieza por el orden sobre el asfalto y el respeto a las normas de circulación.</p>
               <ul class="checklist">
-                <li>Casco abrochado y bicicleta revisada antes de la salida.</li>
+                <li>Respeto de la hora de concentración.</li>
                 <li>Señalización clara de baches, frenadas y cambios de carril.</li>
                 <li>Respeto estricto al código vial y circulación ordenada en fila o relevos.</li>
                 <li>Reagrupamientos pactados al coronar o completar tramos libres.</li>
@@ -361,6 +363,53 @@
       if (btnCerrar) btnCerrar.addEventListener('click', cerrarReglamento);
     })();
 
+
+    // Galería: navegación por grupos de tres fotografías.
+    (() => {
+      const track = document.getElementById('gallery-track');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      const page = document.getElementById('gallery-page');
+      if (!track || !prev || !next || !page) return;
+
+      const cards = Array.from(track.querySelectorAll('.gallery-card'));
+      const perPage = 3;
+      let current = 0;
+      const totalPages = Math.ceil(cards.length / perPage);
+
+      function renderGalleryPage() {
+        const first = current * perPage;
+        const card = cards[0];
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+        const step = card ? card.getBoundingClientRect().width + gap : 0;
+        track.style.transform = `translateX(${-first * step}px)`;
+        prev.disabled = current === 0;
+        next.disabled = current >= totalPages - 1;
+        const start = first + 1;
+        const end = Math.min(first + perPage, cards.length);
+        page.textContent = `${start}–${end} de ${cards.length}`;
+      }
+
+      prev.addEventListener('click', () => {
+        if (current > 0) { current--; renderGalleryPage(); }
+      });
+      next.addEventListener('click', () => {
+        if (current < totalPages - 1) { current++; renderGalleryPage(); }
+      });
+      window.addEventListener('resize', renderGalleryPage);
+      renderGalleryPage();
+    })();
+
   </script>
-</body>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((error) => {
+          console.error('No se pudo registrar el service worker:', error);
+        });
+      });
+    }
+  </script>
+  </body>
 </html>
