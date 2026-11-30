@@ -1,129 +1,327 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>U.C. Castellar — Unión Ciclista Castellar</title>
-  <meta name="description" content="Unión Ciclista Castellar — salidas, marchas, fotografías y vida del club.">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/png" href="img/logo/icono-192.png" />
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
+  <title>UC Castellar | Unió Ciclista Castellar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#inicio" aria-label="U.C. Castellar">
-    <img class="brand-logo" src="images/logos/uccastellar_escudo_digital_transparente.png" alt="Escudo de la Unión Ciclista Castellar">
-    <span><strong>U.C. CASTELLAR</strong><small>UNIÓN CICLISTA CASTELLAR</small></span>
-  </a>
-  <button class="menu-btn" aria-label="Abrir menú">☰</button>
-  <nav>
-    <a class="active" href="#inicio">Inicio</a>
-    <a href="#fotos">Fotos</a>
-    <a href="#salidas">Próximas salidas</a>
-    <a href="#todas-salidas">Listado</a>
-    <a href="#eventos">Eventos</a>
-    <a href="#marchas">Marchas</a>
-    <a href="#club">Club</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
 
-<main id="inicio">
-<section class="hero">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="eyebrow">UNIÓN CICLISTA CASTELLAR</p>
-    <h1>RODAMOS<br><em>JUNTOS.</em></h1>
-    <p class="lead">Kilómetros, esfuerzo y el mejor ambiente. Una forma de vivir el ciclismo.</p>
-    <div class="actions">
-      <a class="btn primary" href="#eventos">📅 Calendario</a>
+  <header>
+    <div class="header-bg"></div>
+    <div class="container nav">
+      <a href="#proxima-ruta" class="brand">
+        <img src="img/logo/uccastellar_escudo.png" alt="Escudo UC Castellar" class="brand-logo" width="38" height="60" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span>UC Castellar</span>
+          <span class="brand-sub">Unió Ciclista Castellar</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#proxima-ruta" class="nav-link">Próxima Ruta</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#salidas" class="nav-link">Salidas ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#salidas" data-open-tab="proximas">Próximas salidas</a>
+              <a href="#salidas" data-open-tab="calendario">Calendario completo</a>
+              <a href="#salidas" data-open-tab="camp26">Campeonato 2026</a>
+              <a href="#fotos">Fotos y galería</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#competicion" class="nav-link">Competición ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#competicion">Clasificación</a>
+              <a href="#competicion">Reglamento</a>
+              <a href="#normas-peloton">Normas y objetivos</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#marchas" class="nav-link">Marchas ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#marchas">Comunidad Valenciana</a>
+              <a href="#marchas">Nacionales</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#club" class="nav-link">El Club ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#club">Historia</a>
+              <a href="#club">Sede social</a>
+              <a href="#club">Varios</a>
+              <a href="#contacto">Contacto</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Abrir menú">☰</button>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="next-ride wrap">
-  <div class="next-label">PRÓXIMA SALIDA</div>
-  <div><small>FECHA</small><strong>SÁBADO</strong><span>Próxima salida</span></div>
-  <div><small>HORA</small><strong>08:00</strong><span>Hora de salida</span></div>
-  <div><small>LUGAR</small><strong>Sede Social</strong><span>Punto de encuentro</span></div>
-  <div><small>RUTA</small><strong>Por definir</strong><span>Información de ruta</span></div>
-</section>
+  <main>
+    <!-- 1. PRÓXIMA RUTA A EFECTUAR -->
+    <section class="next-route-hero" id="proxima-ruta">
+      <div class="container">
+        <div class="next-route-card">
+          <div class="next-route-top">
+            <span class="pill">Próxima Ruta a Efectuar</span>
+            <span class="route-date-badge" id="nr-fecha">Consulta el calendario</span>
+          </div>
 
-<section id="fotos" class="section wrap">
-  <div class="section-head"><div><span class="slashes">///</span><h2>ÚLTIMAS FOTOS</h2></div><a href="#">Ver galería →</a></div>
-  <div class="gallery">
-    <div class="photo p1"></div><div class="photo p2"></div><div class="photo p3"></div><div class="photo p4"></div>
-  </div>
-</section>
+          <h1 class="next-route-title" id="nr-titulo">Rutas de <span>Invierno</span> 2026-27</h1>
+          <p class="next-route-desc" id="nr-desc">Calendario oficial de etapas, todos los sábados de noviembre a febrero.</p>
 
-<section id="salidas" class="section wrap">
-  <div class="section-head">
-    <div><span class="slashes">///</span><h2>PRÓXIMAS SALIDAS</h2></div>
-    <a href="#todas-salidas">Ver listado completo →</a>
-  </div>
-  <div class="cards three">
-    <article class="card ride"><div class="card-image route-a"><span class="date">SÁB<br><b>29</b><small>NOV</small></span></div><div class="card-body"><h3>Salida semanal</h3><p>🚴 08:00 &nbsp; · &nbsp; 📍 Sede Social</p><a href="#">Ver salida →</a></div></article>
-    <article class="card ride"><div class="card-image route-b"><span class="date">MAR<br><b>02</b><small>DIC</small></span></div><div class="card-body"><h3>Salida extra</h3><p>🚴 08:00 &nbsp; · &nbsp; 📍 Sede Social</p><a href="#">Ver salida →</a></div></article>
-    <article class="card ride"><div class="card-image route-c"><span class="date">MIÉ<br><b>03</b><small>DIC</small></span></div><div class="card-body"><h3>Salida extra</h3><p>🚴 08:00 &nbsp; · &nbsp; 📍 Sede Social</p><a href="#">Ver salida →</a></div></article>
-  </div>
-</section>
+          <div class="route-specs">
+            <div class="spec-item"><span class="spec-label">Distancia</span><span class="spec-value" id="nr-km">—</span></div>
+            <div class="spec-item"><span class="spec-label">Salida</span><span class="spec-value" id="nr-salida">—</span></div>
+            <div class="spec-item"><span class="spec-label">Control de ida</span><span class="spec-value" id="nr-ci">—</span></div>
+            <div class="spec-item"><span class="spec-label">Control de vuelta</span><span class="spec-value" id="nr-cv">—</span></div>
+          </div>
 
-<section id="todas-salidas" class="section wrap history-section">
-  <div class="section-head">
-    <div><span class="slashes">///</span><h2>LISTADO DE SALIDAS</h2></div>
-    <a href="#">Calendario →</a>
-  </div>
-  <div class="history-tabs">
-    <button class="active">Todas</button><button>Próximas</button><button>Realizadas</button>
-  </div>
-  <div class="ride-list">
-    <a class="ride-row upcoming" href="#"><span class="status">PRÓXIMA</span><strong>29 NOV</strong><span>Salida semanal</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-    <a class="ride-row upcoming" href="#"><span class="status">PRÓXIMA</span><strong>02 DIC</strong><span>Salida extra</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-    <a class="ride-row upcoming" href="#"><span class="status">PRÓXIMA</span><strong>03 DIC</strong><span>Salida extra</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-    <a class="ride-row" href="#"><span class="status past">REALIZADA</span><strong>22 NOV</strong><span>Salida semanal</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-    <a class="ride-row" href="#"><span class="status past">REALIZADA</span><strong>15 NOV</strong><span>Salida semanal</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-    <a class="ride-row" href="#"><span class="status past">REALIZADA</span><strong>08 NOV</strong><span>Salida semanal</span><span>08:00 · Sede Social</span><span class="arrow">→</span></a>
-  </div>
-</section>
+          <div class="btn-row">
+            <a href="#salidas" data-open-tab="calendario" class="btn btn-primary">Calendario completo</a>
+            <a href="docs/rutas-invierno-2026-27.pdf" class="btn" download>Descargar PDF</a>
+            <a href="#competicion" class="btn">Ver clasificación</a>
+          </div>
+          <p class="notice" id="aviso" hidden></p>
+        </div>
+      </div>
+    </section>
 
-<section id="eventos" class="section wrap">
-  <div class="section-head"><div><span class="slashes">///</span><h2>PRÓXIMOS EVENTOS</h2></div><a href="#">Ver calendario →</a></div>
-  <div class="feature-grid">
-    <article class="feature"><div class="feature-art valenciana"><span>CALENDARIO</span><strong>PRÓXIMOS<br>EVENTOS</strong></div><div><h3>Agenda del club</h3><p>Salidas, marchas y actividades de la Unión Ciclista Castellar.</p></div></article>
-    <article class="feature"><div class="feature-art clubride"><span>COMUNIDAD</span><strong>VIVIMOS<br>EL CICLISMO</strong></div><div><h3>Más que una salida</h3><p>Un punto de encuentro para compartir rutas y experiencias.</p></div></article>
-  </div>
-</section>
+    <!-- 2. SALIDAS: INVIERNO 2026-27 Y CAMPEONATO 2026 -->
+    <section id="salidas">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Salidas Temporada 2026-27</h2>
+            <p class="sec-sub">Las tres salidas siguientes a la próxima ruta, de un vistazo, y el calendario completo (todos los sábados, de noviembre a febrero).</p>
+          </div>
+          <div class="tabs" style="margin-bottom:0;">
+            <button class="tab-btn active" data-tab="proximas">Próximas salidas</button>
+            <button class="tab-btn" data-tab="calendario">Calendario</button>
+            <button class="tab-btn" data-tab="camp26">Campeonato 2026</button>
+          </div>
+        </div>
 
-<section id="marchas" class="section wrap secondary-section">
-  <div class="section-head"><div><span class="slashes">///</span><h2>MARCHAS CICLOTURISTAS</h2></div><a href="#">Ver todas →</a></div>
-  <p class="section-intro">Para quienes quieran consultar marchas y pruebas cicloturistas de interés.</p>
-  <div class="marchas-compact">
-    <a class="march-card" href="#"><span>COMUNIDAD VALENCIANA</span><strong>Consultar marchas →</strong></a>
-    <a class="march-card national" href="#"><span>NACIONALES</span><strong>Consultar marchas →</strong></a>
-  </div>
-</section>
+        <div class="tab-panel active" id="proximas"><!-- se genera desde js/rutas-invierno.js --></div>
+
+        <div class="tab-panel" id="calendario"><!-- se genera desde js/rutas-invierno.js --></div>
+
+        <div class="tab-panel" id="camp26">
+          <div class="grid-3">
+            <div class="box">
+              <div>
+                <span class="tag race">Campeonato 2026</span>
+                <h3>Etapa 1 · [Nombre Ruta]</h3>
+                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
+              </div>
+              <div class="metrics">
+                <div><strong>[88 km]</strong><span>Distancia</span></div>
+                <div><strong>[740 m]</strong><span>Desnivel</span></div>
+                <div><strong>[10 pts]</strong><span>Puntos</span></div>
+              </div>
+            </div>
+            <div class="box">
+              <div>
+                <span class="tag race">Campeonato 2026</span>
+                <h3>Etapa 2 · [Nombre Ruta]</h3>
+                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
+              </div>
+              <div class="metrics">
+                <div><strong>[96 km]</strong><span>Distancia</span></div>
+                <div><strong>[910 m]</strong><span>Desnivel</span></div>
+                <div><strong>[12 pts]</strong><span>Puntos</span></div>
+              </div>
+            </div>
+            <div class="box">
+              <div>
+                <span class="tag race">Campeonato 2026</span>
+                <h3>Etapa 3 · [Nombre Ruta]</h3>
+                <p>Fecha: [DD/MM/2026] · Almuerzo: [Localidad]</p>
+              </div>
+              <div class="metrics">
+                <div><strong>[104 km]</strong><span>Distancia</span></div>
+                <div><strong>[1.050 m]</strong><span>Desnivel</span></div>
+                <div><strong>[15 pts]</strong><span>Puntos</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOS Y GALERÍA -->
+    <section id="fotos">
+      <div class="container">
+        <h2 class="sec-title">Fotos y Galería</h2>
+        <p class="sec-sub">Imágenes de nuestras salidas, puertos y almuerzos.</p>
+
+        <div class="grid-3">
+          <div class="box">
+            <div class="photo-placeholder">Foto / Álbum Salida 1</div>
+            <div>
+              <h3>Galería 01</h3>
+              <p>[Fecha o ruta]</p>
+            </div>
+          </div>
+          <div class="box">
+            <div class="photo-placeholder">Foto / Álbum Salida 2</div>
+            <div>
+              <h3>Galería 02</h3>
+              <p>[Fecha o ruta]</p>
+            </div>
+          </div>
+          <div class="box">
+            <div class="photo-placeholder">Foto / Álbum Salida 3</div>
+            <div>
+              <h3>Galería 03</h3>
+              <p>[Fecha o ruta]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLASIFICACIÓN, REGLAMENTO, NORMAS Y OBJETIVOS -->
+    <section id="competicion">
+      <div class="container">
+        <h2 class="sec-title">Clasificación y Reglamento</h2>
+        <p class="sec-sub">Clasificación final del Campeonato de Cicloturismo 2026 y reglamento interno de la peña.</p>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="table-wrap" id="clasificacion"><!-- se genera desde js/clasificacion.js --></div>
+
+          <div class="box">
+            <div>
+              <h3>Reglamento de la Peña</h3>
+              <p>
+                Criterios de puntuación por asistencia y kilometraje, bonificaciones de montaña,
+                uso obligatorio de equipación oficial en salidas puntuables y normas de convivencia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="normas-peloton">
+          <div class="box">
+            <div>
+              <h3>Normas de pelotón y seguridad</h3>
+              <p style="margin-bottom: 12px;">La competitividad empieza por el orden sobre el asfalto y el respeto a las normas de circulación.</p>
+              <ul class="checklist">
+                <li>Casco abrochado y bicicleta revisada antes de la salida.</li>
+                <li>Señalización clara de baches, frenadas y cambios de carril.</li>
+                <li>Respeto estricto al código vial y circulación ordenada en fila o relevos.</li>
+                <li>Reagrupamientos pactados al coronar o completar tramos libres.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="box">
+            <div>
+              <h3>Objetivos de temporada</h3>
+              <p style="margin-bottom: 12px;">Metas deportivas y sociales de UC Castellar durante todo el año.</p>
+              <ul class="checklist">
+                <li>Calendario de marchas cicloturistas y pruebas sociales de la zona.</li>
+                <li>Seguimiento de tramos de referencia y regularidad en el campeonato.</li>
+                <li>Crónicas rápidas tras cada jornada con fotos y datos de ruta.</li>
+                <li>Enlaces directos a tracks GPX y convocatorias semanales.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MARCHAS -->
+    <section id="marchas">
+      <div class="container">
+        <h2 class="sec-title">Marchas Cicloturistas</h2>
+        <p class="sec-sub">Calendario de pruebas en la Comunidad Valenciana y marchas nacionales.</p>
+
+        <div class="grid-2">
+          <div class="box">
+            <div>
+              <span class="tag">Comunidad Valenciana</span>
+              <h3>Marchas Comunidad</h3>
+              <p>[Marcha 1 · Fecha · Localidad] · [Marcha 2 · Fecha · Localidad] · [Marcha 3 · Fecha · Localidad]</p>
+            </div>
+          </div>
+          <div class="box">
+            <div>
+              <span class="tag race">Nacionales</span>
+              <h3>Marchas Nacionales</h3>
+              <p>[Marcha Nacional 1 · Fecha · Sede] · [Marcha Nacional 2 · Fecha · Sede]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
 
+    <!-- 7. EL CLUB: HISTORIA, SEDE SOCIAL, VARIOS Y CONTACTO -->
+    <section id="club">
+      <div class="container">
+        <h2 class="sec-title">El Club</h2>
+        <p class="sec-sub">Historia, sede social, información varia y vías de contacto de UC Castellar.</p>
 
-<section id="club" class="club-section">
-  <div class="wrap club-grid">
-    <div class="club-art"><span>U.C.</span><strong>CASTELLAR</strong></div>
-    <div><span class="eyebrow">EL CLUB</span><h2>Compartimos la pasión por el ciclismo.</h2><p>La Unión Ciclista Castellar es un club abierto a quienes disfrutan de la bicicleta, las rutas, la compañía y el espíritu de equipo.</p><a class="btn primary" href="#">Conoce nuestra historia →</a></div>
-  </div>
-</section>
+        <div class="grid-2">
+          <div class="box">
+            <div>
+              <h3>Historia y Varios</h3>
+              <p style="margin-bottom: 10px;"><strong>Historia:</strong> [Trayectoria y fundación de la Unió Ciclista Castellar]</p>
+              <p><strong>Varios:</strong> [Equipación oficial, licencias federativas, avisos y documentos de interés]</p>
+            </div>
+          </div>
 
-<section id="contacto" class="contact wrap">
-  <div><span class="eyebrow">CONTACTO</span><h2>¿Nos vemos en la carretera?</h2><p>Consulta la información del club y ponte en contacto con nosotros.</p></div>
-  <a class="btn primary" href="mailto:uc.castellar@gmail.com">Contactar →</a>
-</section>
-</main>
+          <div class="box" id="contacto">
+            <div>
+              <h3>Sede Social y Contacto</h3>
+              <p style="margin-bottom: 14px;">
+                <strong>Sede Social:</strong> [Dirección / local en Castellar]<br>
+                <strong>Punto de salida:</strong> [Lugar y hora habitual]<br>
+                <strong>Contacto:</strong> [Correo / Teléfono / WhatsApp]
+              </p>
+              <div class="btn-row">
+                <a href="mailto:contacto@uccastellar.es" class="btn btn-primary">Enviar correo al club</a>
+                <a href="https://sites.google.com/view/uccastellar/inicio" target="_blank" rel="noopener" class="btn">Web anterior</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap footer-grid">
-    <div class="brand"><img class="brand-logo" src="images/logos/uccastellar_escudo_digital_transparente.png" alt="Escudo de la Unión Ciclista Castellar"><span><strong>U.C. CASTELLAR</strong><small>UNIÓN CICLISTA CASTELLAR</small></span></div>
-    <div>✉ uc.castellar@gmail.com</div>
-    <div class="social">YouTube &nbsp; · &nbsp; Facebook &nbsp; · &nbsp; Instagram</div>
-    <div><em>Compartiendo kilómetros, esfuerzo y el mejor ambiente.</em></div>
-  </div>
-</footer>
-<script src="script.js"></script>
+  <footer>
+    <div class="container">
+      © <span id="yr"></span> UC Castellar · Unió Ciclista Castellar
+    </div>
+  </footer>
+
+  <script src="js/rutas-invierno.js"></script>
+  <script src="js/clasificacion.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
