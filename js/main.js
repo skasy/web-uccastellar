@@ -29,6 +29,34 @@ document.addEventListener('click', e => {
   if (a) { navMenu.classList.remove('open'); activateTab(a.dataset.openTab); }
 });
 
+// Calendario de marchas: se abre bajo demanda para mantener limpia la portada.
+const marchasAcceso = $('marchas-acceso');
+const marchasPanel = $('marchas-calendario-panel');
+const abrirMarchas = $('btn-abrir-marchas');
+const cerrarMarchas = $('btn-cerrar-marchas');
+function mostrarCalendarioMarchas(mostrar) {
+  if (!marchasAcceso || !marchasPanel) return;
+  marchasAcceso.hidden = mostrar;
+  marchasPanel.hidden = !mostrar;
+  if (mostrar) $('marchas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+if (abrirMarchas) abrirMarchas.addEventListener('click', () => mostrarCalendarioMarchas(true));
+if (cerrarMarchas) cerrarMarchas.addEventListener('click', () => mostrarCalendarioMarchas(false));
+
+// Calendario del Campeonato: acceso compacto y botón para volver.
+const campeonatoAcceso = $('campeonato-acceso');
+const campeonatoPanel = $('campeonato-calendario-panel');
+const abrirCampeonato = $('btn-abrir-campeonato');
+const cerrarCampeonato = $('btn-cerrar-campeonato');
+function mostrarCalendarioCampeonato(mostrar) {
+  if (!campeonatoAcceso || !campeonatoPanel) return;
+  campeonatoAcceso.hidden = mostrar;
+  campeonatoPanel.hidden = !mostrar;
+  if (mostrar) $('camp26').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+if (abrirCampeonato) abrirCampeonato.addEventListener('click', () => mostrarCalendarioCampeonato(true));
+if (cerrarCampeonato) cerrarCampeonato.addEventListener('click', () => mostrarCalendarioCampeonato(false));
+
 // Rutas de invierno (datos en js/rutas-invierno.js)
 if (typeof RUTAS_INVIERNO !== 'undefined') {
   const R = RUTAS_INVIERNO;

@@ -56,8 +56,7 @@
           <a href="#marchas" class="nav-link">Marchas ▾</a>
           <div class="dropdown">
             <div class="dropdown-inner">
-              <a href="#marchas">Comunidad Valenciana</a>
-              <a href="#marchas">Nacionales</a>
+              <a href="#marchas">Calendario de marchas 2027</a>
             </div>
           </div>
         </li>
@@ -128,17 +127,31 @@
         <div class="tab-panel" id="calendario"><!-- se genera desde js/rutas-invierno.js --></div>
 
         <div class="tab-panel" id="camp26">
-          <div class="championship-calendar">
-            <div class="championship-calendar-head">
-              <div>
-                <span class="tag race">Campeonato 2026</span>
-                <h3>Calendario del club</h3>
-                <p>Rutas y eventos importados del calendario de UC Castellar. Selecciona un día para consultar sus detalles.</p>
-              </div>
-              <div class="calendar-source-note">Calendario sincronizado mediante archivo ICS</div>
+          <div id="campeonato-acceso" class="marchas-access-card">
+            <div>
+              <span class="tag race">Temporada 2026</span>
+              <h2 class="sec-title">Campeonato de Cicloturismo</h2>
+              <p class="sec-sub">Consulta las rutas y eventos del club en el calendario del Campeonato 2026.</p>
             </div>
-            <div id="club-calendar" class="club-calendar" aria-live="polite">
-              <p class="sec-sub">Abre esta pestaña para cargar el calendario…</p>
+            <button type="button" class="btn btn-primary" id="btn-abrir-campeonato">Abrir calendario del campeonato <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div id="campeonato-calendario-panel" hidden>
+            <div class="championship-calendar">
+              <div class="championship-calendar-head">
+                <div>
+                  <span class="tag race">Campeonato 2026</span>
+                  <h3>Calendario del club</h3>
+                  <p>Rutas y eventos importados del calendario de UC Castellar. Selecciona un día para consultar sus detalles.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div class="calendar-source-note">Calendario sincronizado mediante archivo ICS</div>
+                  <button type="button" class="btn" id="btn-cerrar-campeonato">← Volver</button>
+                </div>
+              </div>
+              <div id="club-calendar" class="club-calendar" aria-live="polite">
+                <p class="sec-sub">Abre esta pestaña para cargar el calendario…</p>
+              </div>
             </div>
           </div>
         </div>
@@ -212,24 +225,182 @@
     <!-- 5. MARCHAS -->
     <section id="marchas">
       <div class="container">
-        <h2 class="sec-title">Marchas Cicloturistas</h2>
-        <p class="sec-sub">Calendario de pruebas en la Comunidad Valenciana y marchas nacionales.</p>
+        <div id="marchas-acceso" class="marchas-access-card">
+          <div>
+            <span class="tag race">Temporada 2027</span>
+            <h2 class="sec-title">Marchas Cicloturistas</h2>
+            <p class="sec-sub">Consulta el calendario de marchas de carretera de la Comunidad Valenciana y del resto de España, con fechas, localidades y distancias.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-abrir-marchas">Abrir calendario de marchas <span aria-hidden="true">→</span></button>
+        </div>
 
+        <div id="marchas-calendario-panel" hidden>
+          <div class="marchas-panel-heading">
+            <div>
+              <h2 class="sec-title">Calendario de Marchas 2027</h2>
+              <p class="sec-sub">Pruebas ordenadas por meses. Selecciona la marcha que te interese para consultar su información.</p>
+            </div>
+            <button type="button" class="btn" id="btn-cerrar-marchas">← Volver</button>
+          </div>
         <div class="grid-2">
           <div class="box">
             <div>
-              <span class="tag">Comunidad Valenciana</span>
-              <h3>Marchas Comunidad</h3>
-              <p>[Marcha 1 · Fecha · Localidad] · [Marcha 2 · Fecha · Localidad] · [Marcha 3 · Fecha · Localidad]</p>
+              <span class="tag">Comunidad Valenciana · 2027</span>
+              <h3>Marchas de carretera</h3>
+              <p style="margin-bottom:12px;">Calendario 2027 de marchas cicloturistas de carretera. Las fechas pendientes se actualizarán cuando las confirme la organización.</p>
+              <div class="marchas-scroll-2027" aria-label="Calendario de marchas de carretera de la Comunidad Valenciana 2027">
+                <div class="marcha-mes-2027">
+                  <h4>Marzo</h4>
+                  <ul>
+                    <li><strong>14 mar</strong><span>The Millars UCI Gran Fondo</span><small>Castelló de la Plana · 157 km · 2.200 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Abril</h4>
+                  <ul>
+                    <li><strong>11 abr</strong><span>Gran Fondo Alé Cycling</span><small>Gandia · 132 km</small></li>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo Ciclista La Serranía</span><small>Villar del Arzobispo</small></li>
+                    <li><strong>17 abr</strong><span>La Legendaria Gran Fondo</span><small>Ontinyent · 180,6 / 123,6 km · 2.632 m+</small></li>
+                    <li><strong>24 abr</strong><span>Mediterranean Epic Gran Fondo</span><small>Oropesa del Mar · 196 / 160 / 110 km</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Mayo</h4>
+                  <ul>
+                    <li><strong>8 may</strong><span>Gran Fondo Internacional València</span><small>València · 177 / 148 / 100 km · 2.033 m+</small></li>
+                    <li><strong>15 may</strong><span>Desafío 10 Picos Sierra de Espadán</span><small>Onda · 134,7 / 65,5 km · 3.609 m+</small></li>
+                    <li><strong>29 may</strong><span>Aitana Tour</span><small>Callosa d'en Sarrià · 165 / 100 km · 3.350 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Junio</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo Teika-Alé</span><small>Simat de la Valldigna · 131 km</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Septiembre</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>XXII Marcha Cicloturista Comunitat Valenciana</span><small>València · 80 km</small></li>
+                    <li><strong>18 sep</strong><span>Gran Fondo Alberto Contador</span><small>Oliva · 147 km · 2.534 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Octubre</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo La Nucía</span><small>La Nucía · 132 / 71 km · 2.275 m+</small></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="marcha-fuente-2027"><a href="https://jcbike.es/marchas/comunidad-valenciana?modalidad=carretera" target="_blank" rel="noopener">Consultar calendario actualizado en JCBIKE ↗</a></p>
             </div>
           </div>
           <div class="box">
             <div>
-              <span class="tag race">Nacionales</span>
-              <h3>Marchas Nacionales</h3>
-              <p>[Marcha Nacional 1 · Fecha · Sede] · [Marcha Nacional 2 · Fecha · Sede]</p>
+              <span class="tag race">Nacionales · 2027</span>
+              <h3>Marchas fuera de la Comunidad Valenciana</h3>
+              <p style="margin-bottom:12px;">Calendario de carretera 2027. Se han excluido las pruebas celebradas en la Comunidad Valenciana para evitar duplicidades con el listado de la izquierda. Las fechas pendientes aparecen como provisionales.</p>
+              <div class="marchas-scroll-2027" aria-label="Calendario nacional de marchas de carretera 2027">
+                <div class="marcha-mes-2027"><h4>Febrero</h4><ul>
+                  <li><strong>13 feb</strong><span>Gran Fondo Jaén Paraíso Interior</span><small>Úbeda (Jaén) · 111 km · 1.590 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Marzo</h4><ul>
+                  <li><strong>14 mar</strong><span>Bilbao-Bilbao</span><small>Bilbao (Bizkaia) · 125 / 115 / 85 km</small></li>
+                  <li><strong>20 mar</strong><span>Gran Fondo Lloret Costa Brava</span><small>Lloret de Mar (Girona) · 160 / 90 km · 2.700 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Abril</h4><ul>
+                  <li><strong>4 abr</strong><span>CharRoad</span><small>Vecinos (Salamanca) · 120 km · 1.600 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Castro-Castro</span><small>Castro Urdiales (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Desafío La Titánica</span><small>Mogán (Las Palmas)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Donostia-Baiona-Donostia</span><small>Donostia (Gipuzkoa) · 122 / 82 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ebro Gold Ride</span><small>Miranda de Ebro (Burgos) · 160 / 90 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Itzulia Basque Challenge</span><small>Bergara (Gipuzkoa) · 133,8 / 70,2 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Olano</span><small>Tolosa (Gipuzkoa) · 133 / 90 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ourense Strade Termal</span><small>Lobios (Ourense) · 110 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta Ciclodeportiva Costa de Almería</span><small>Almería</small></li>
+                  <li><strong>17 abr</strong><span>Gran Fondo Calella</span><small>Calella (Barcelona) · 140 / 102 / 82 km · 2.700 m+</small></li>
+                  <li><strong>24 abr</strong><span>Mallorca 312</span><small>Platja de Muro (Illes Balears) · 312 / 225 / 167 km</small></li>
+                  <li><strong>24 abr</strong><span>La Rompepiernas</span><small>Sos del Rey Católico (Zaragoza) · 190 / 141 / 96 / 47 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Mayo</h4><ul>
+                  <li><strong>8 may</strong><span>La Cantabrona</span><small>Polanco (Cantabria) · 170 / 110 km</small></li>
+                  <li><strong>8 may</strong><span>La Peluso</span><small>Irurtzun (Navarra) · 155 / 110 / 90 km</small></li>
+                  <li><strong>15 may</strong><span>Sierra Nevada Límite Gran Fondo</span><small>Cenes de la Vega (Granada) · 119 km · 3.300 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista La Cubilla</span><small>Pola de Lena (Asturias) · 101 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Álvaro Pino</span><small>Ponteareas (Pontevedra) · 129 / 123 / 75 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Haimar Zubeldia Klasikoa</span><small>Zarautz (Gipuzkoa) · 160 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Magia del Grial</span><small>Huesca · 185 / 118 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Remences</span><small>Sant Esteve d'en Bas (Girona) · 175 / 100 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Madrid 7 Picos</span><small>Buitrago del Lozoya (Madrid) · 145 / 73 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Sierras de Moratalla</span><small>Moratalla (Murcia) · 166 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Coín – Caminito del Rey</span><small>Coín (Málaga) · 121 km</small></li>
+                  <li><strong>15 may</strong><span>Montsec-Montsec</span><small>Balaguer (Lleida) · 190 / 140 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Nor3xtrem</span><small>Hervás (Cáceres) · 143 / 115 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta al Teide</span><small>Puerto de la Cruz (Tenerife) · 182 / 86 / 64 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta Íñigo Cuesta</span><small>Espinosa de los Monteros (Burgos) · 137 / 133,7 km</small></li>
+                  <li><strong>16 may</strong><span>Mussara Salou</span><small>Salou (Tarragona) · 183 / 106 km · 3.000 m+</small></li>
+                  <li><strong>16 may</strong><span>Subida al Veleta</span><small>Granada · 38 km · 2.200 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Junio</h4><ul>
+                  <li><strong>5 jun</strong><span>Desafío Lagos de Covadonga</span><small>Cangas de Onís (Asturias) · 111 / 99 km</small></li>
+                  <li><strong>5 jun</strong><span>La Indomable</span><small>Berja (Almería) · 170 / 147 km · 4.000 m+</small></li>
+                  <li><strong>5 jun</strong><span>La Isolé</span><small>Borau (Huesca) · 170 / 140 / 60 km · 4.000 m+</small></li>
+                  <li><strong>12 jun</strong><span>Gran Fondo Pirineus</span><small>Camprodon (Girona) · 144 / 122 / 78 km · 3.600 m+</small></li>
+                  <li><strong>12 jun</strong><span>Irati Xtrem</span><small>Ochagavía (Navarra) · 128 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>4 Cims</span><small>Bagà (Barcelona) · 170 km · 3.700 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista Pedro Herrero</span><small>Moralzarzal (Madrid)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Rioja y Pedal</span><small>Cenicero (La Rioja)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo BIBE Transbizkaia</span><small>Durango (Bizkaia) · 179 / 122 / 75,6 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Sierra de Albacete</span><small>Riópar (Albacete) · 165 / 119 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Vaqueira Cicloturista</span><small>Luarca (Asturias) · 118 / 101 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marcha Sierra Norte</span><small>Buitrago del Lozoya (Madrid) · 143 / 85 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marxa 3 Nacions</span><small>Puigcerdà (Girona) · 140 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Reto Oiz Erronka</span><small>Gernika (Bizkaia) · 164 / 128 / 72 km</small></li>
+                  <li><strong>19 jun</strong><span>Quebrantahuesos</span><small>Sabiñánigo (Huesca) · 200 km · 3.500 m+</small></li>
+                  <li><strong>19 jun</strong><span>Treparriscos</span><small>Sabiñánigo (Huesca) · 85 km</small></li>
+                  <li><strong>27 jun</strong><span>La Perico</span><small>Segovia · 164 / 119 km · 3.200 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Julio</h4><ul>
+                  <li><strong>3 jul</strong><span>Alpinum Cerdanya</span><small>Alp (Girona) · 185 / 145 / 89 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Asturias Challenge Somiedo</span><small>Somiedo (Asturias) · 120 / 93 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista La Rioja</span><small>Logroño (La Rioja)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Transcantábrica</span><small>Reinosa (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marcha Ciclo Ruta Lagunas de Neila</span><small>Quintanar de la Sierra (Burgos) · 141 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vielha Cycling Tour</span><small>Vielha (Lleida) · 151 / 70 km</small></li>
+                  <li><strong>18 jul</strong><span>La Nico</span><small>Sotosalbos (Segovia) · 132 km · 2.325 m+</small></li>
+                  <li><strong>24 jul</strong><span>La Indurain</span><small>Villava (Navarra) · 180 / 100 / 65 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Agosto</h4><ul>
+                  <li><strong>Fecha por confirmar</strong><span>Ancares Cycling Marathon</span><small>O Cebreiro (Lugo) · 125,1 / 86,1 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Septiembre</h4><ul>
+                  <li><strong>4 sep</strong><span>Gran Fondo Larra-Larrau</span><small>Isaba (Navarra) · 146 / 100 / 60 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>CicloBrava</span><small>Girona · 150 / 105 / 70 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista El Gamoniteiru</span><small>Bárzana (Asturias) · 106 / 30 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Alpujarra Magna</span><small>Lanjarón (Granada) · 133 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Las 4 Cimas</span><small>Gérgal (Almería) · 115 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Lebaniega Jubilar Bike</span><small>Potes (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Óscar Freire</span><small>Torrelavega (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Tea Gran Fondo</span><small>San Andrés y Sauces (La Palma) · 122 / 107 / 69 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ribeira Sacra Cycling Road</span><small>Luintra (Ourense) · 110 / 90 km · 2.400 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Subida al Angliru</span><small>La Vega de Riosa (Asturias)</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Octubre</h4><ul>
+                  <li><strong>2 oct</strong><span>Gran Fondo Costa del Sol</span><small>Estepona (Málaga) · 130 km</small></li>
+                  <li><strong>2 oct</strong><span>Marcha Cicloturista Hermanos Herrada</span><small>Cuenca · 120 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Ézaro</span><small>Dumbría (A Coruña) · 150 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Volta Cicloturista Internacional a Menorca</span><small>Maó (Illes Balears) · 178,4 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Noviembre</h4><ul>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Rincón de la Victoria «Lleno de Vida»</span><small>Rincón de la Victoria (Málaga) · 74 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Pico de las Nieves</span><small>Arucas (Las Palmas) · 125 / 59 km · 3.324 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Boquerona</span><small>Frigiliana (Málaga)</small></li>
+                </ul></div>
+              </div>
+              <p class="marcha-fuente-2027"><a href="https://jcbike.es/marchas?modalidad=carretera" target="_blank" rel="noopener">Consultar calendario nacional actualizado en JCBIKE ↗</a></p>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -311,6 +482,7 @@
   <script src="js/rutas-invierno.js"></script>
   <script src="js/clasificacion.js"></script>
   <script src="js/reglamento.js"></script>
+  <script src="js/marchas-calendario.js"></script>
   <script src="js/main.js"></script>
   <script src="js/campeonato-calendario-data.js"></script>
   <script src="js/campeonato-calendario.js"></script>
