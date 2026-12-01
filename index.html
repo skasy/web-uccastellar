@@ -18,6 +18,20 @@
 
 <style>
 .route-elevation-card{margin:22px 0 24px;padding:0;border:0;background:transparent}.elevation-chart-wrap{display:none}.elevation-loading{display:none}
+
+/* Ventana emergente de Ciclima */
+.ciclima-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(3,8,12,.82);backdrop-filter:blur(5px)}
+.ciclima-modal.is-open{display:flex}
+.ciclima-dialog{width:min(1180px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;background:#101820;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.ciclima-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;color:#fff;background:#17232d}
+.ciclima-modal-title{margin:0;font:700 1.15rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.ciclima-modal-actions{display:flex;align-items:center;gap:12px}
+.ciclima-external{color:#fff;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+.ciclima-close{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.ciclima-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+.ciclima-modal-note{margin:0;padding:8px 14px;color:#dce5eb;background:#17232d;font-size:.78rem}
+@media(max-width:600px){.ciclima-modal{padding:0}.ciclima-dialog{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.ciclima-modal-head{padding:10px 12px}.ciclima-modal-title{font-size:1rem}.ciclima-external{font-size:.76rem}}
+
 </style>
 </head>
 <body>
@@ -95,7 +109,7 @@
           <p class="next-route-desc" id="nr-desc">Calendario oficial de etapas, todos los sábados de noviembre a febrero.</p>
 
           <div class="route-specs">
-            <div class="spec-item"><span class="spec-label">Distancia y desnivel</span><span class="spec-value"><span id="nr-km">90 km</span> · +388 m</span></div>
+            <div class="spec-item"><span class="spec-label">Distancia y desnivel</span><span class="spec-value"><span id="nr-km">90 km</span> · +96 m</span></div>
             <div class="spec-item"><span class="spec-label">Salida</span><span class="spec-value" id="nr-salida">—</span></div>
             <div class="spec-item"><span class="spec-label">Control de ida</span><span class="spec-value" id="nr-ci">—</span></div>
             <div class="spec-item"><span class="spec-label">Control de vuelta</span><span class="spec-value" id="nr-cv">—</span></div>
@@ -106,6 +120,7 @@
             <a href="docs/rutas-invierno-2026-27.pdf" class="btn" download>Descargar PDF</a>
         <a href="gpx/invierno-2026/Benicull_.gpx" class="btn" download>Descargar GPX</a>
             <a href="#competicion" class="btn">Ver clasificación</a>
+            <a href="https://ciclima.es/s/k3RTsSbtXJqgQoHf-RRkkA" class="btn" id="btn-ciclima" aria-haspopup="dialog" aria-controls="ciclima-modal">Ver tiempo en Ciclima</a>
           </div>
           <p class="notice" id="aviso" hidden></p>
         </div>
@@ -592,5 +607,53 @@
     }
   </script>
   
+
+  <div class="ciclima-modal" id="ciclima-modal" role="dialog" aria-modal="true" aria-labelledby="ciclima-modal-title" aria-hidden="true">
+    <div class="ciclima-dialog" role="document">
+      <div class="ciclima-modal-head">
+        <h2 class="ciclima-modal-title" id="ciclima-modal-title">Previsión meteorológica · Ciclima</h2>
+        <div class="ciclima-modal-actions">
+          <a class="ciclima-external" href="https://ciclima.es/s/k3RTsSbtXJqgQoHf-RRkkA" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+          <button type="button" class="ciclima-close" id="ciclima-close" aria-label="Cerrar ventana">×</button>
+        </div>
+      </div>
+      <iframe class="ciclima-frame" id="ciclima-frame" title="Datos meteorológicos de Ciclima" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="ciclima-modal-note">Si los datos no aparecen aquí, utiliza «Abrir aparte» para consultarlos directamente en Ciclima.</p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const trigger = document.getElementById('btn-ciclima');
+      const modal = document.getElementById('ciclima-modal');
+      const frame = document.getElementById('ciclima-frame');
+      const close = document.getElementById('ciclima-close');
+      if (!trigger || !modal || !frame || !close) return;
+      const url = trigger.href;
+      let previousFocus = null;
+      function openModal(event) {
+        event.preventDefault();
+        previousFocus = document.activeElement;
+        if (!frame.src) frame.src = url;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        close.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (previousFocus) previousFocus.focus();
+      }
+      trigger.addEventListener('click', openModal);
+      close.addEventListener('click', closeModal);
+      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+
 </body>
 </html>
