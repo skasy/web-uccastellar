@@ -75,6 +75,7 @@
           <div class="dropdown">
             <div class="dropdown-inner">
               <a href="#marchas">Calendario de marchas 2027</a>
+              <a href="pruebas.html" id="nav-pruebas">Pruebas</a>
             </div>
           </div>
         </li>
@@ -655,5 +656,23 @@
     })();
   </script>
 
-</body>
+
+  <script>
+    // Acceso sencillo al apartado privado de Pruebas.
+    (() => {
+      const enlace = document.getElementById('nav-pruebas');
+      if (!enlace) return;
+      enlace.addEventListener('click', (event) => {
+        event.preventDefault();
+        const clave = window.prompt('Introduce la contraseña para acceder a Pruebas:');
+        if (clave === null) return;
+        if (clave === '12345') {
+          window.location.href = 'pruebas.html';
+        } else {
+          window.alert('Contraseña incorrecta. No se ha podido abrir el apartado.');
+        }
+      });
+    })();
+  </script>
+\n</body>
 </html>
