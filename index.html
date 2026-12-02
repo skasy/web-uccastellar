@@ -49,6 +49,32 @@ body.contact-modal-open{overflow:hidden}
 .contact-form{margin-top:18px}.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact-form label{display:flex;flex-direction:column;gap:7px;color:inherit;font-weight:600;font-size:.92rem}.contact-form input,.contact-form select,.contact-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.2);color:inherit;font:inherit}.contact-form select option{color:#111}.contact-form textarea{resize:vertical;min-height:120px}.contact-form-full{grid-column:1/-1}.contact-form-note{font-size:.84rem;opacity:.82;margin:14px 0}.contact-form button{cursor:pointer}@media(max-width:650px){.contact-form-grid{grid-template-columns:1fr}.contact-form-full{grid-column:auto}}
 
 </style>
+
+<style id="uc-castellar-map-background">
+/* Fondo cartográfico de Valencia: discreto y fijo, sin interferir con el contenido */
+html { background: #0b0d10; }
+body {
+  position: relative;
+  isolation: isolate;
+  background: #0b0d10 !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(7, 10, 14, .48), rgba(7, 10, 14, .58)), url("img/fondo-valencia.webp");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .78;
+}
+@media (max-width: 700px) {
+  body::before { background-position: 48% center; background-attachment: scroll; }
+}
+</style>
+
 </head>
 <body>
 
