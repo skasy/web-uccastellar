@@ -48,6 +48,25 @@ body.contact-modal-open{overflow:hidden}
 
 .contact-form{margin-top:18px}.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact-form label{display:flex;flex-direction:column;gap:7px;color:inherit;font-weight:600;font-size:.92rem}.contact-form input,.contact-form select,.contact-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.2);color:inherit;font:inherit}.contact-form select option{color:#111}.contact-form textarea{resize:vertical;min-height:120px}.contact-form-full{grid-column:1/-1}.contact-form-note{font-size:.84rem;opacity:.82;margin:14px 0}.contact-form button{cursor:pointer}@media(max-width:650px){.contact-form-grid{grid-template-columns:1fr}.contact-form-full{grid-column:auto}}
 
+
+  /* Botones y ventana emergente de Normas DGT */
+  .competicion-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .normas-dgt-modal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(3,8,12,.84);backdrop-filter:blur(5px)}
+  .normas-dgt-modal.is-open{display:flex}
+  .normas-dgt-dialog{width:min(980px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;background:#101820;color:#edf2f5;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+  .normas-dgt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:#17232d;border-bottom:1px solid rgba(255,255,255,.12)}
+  .normas-dgt-title{margin:0;color:#fff;font:700 1.2rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  .normas-dgt-close{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+  .normas-dgt-content{overflow-y:auto;padding:clamp(18px,3vw,32px);line-height:1.65}
+  .normas-dgt-content h2{margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #e34b32;color:#fff;font:800 clamp(1.35rem,3vw,1.9rem)/1.2 'Barlow Condensed',sans-serif}
+  .normas-dgt-content h3{margin:30px 0 12px;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.2);color:#f3a34b;font:700 1.35rem/1.25 'Barlow Condensed',sans-serif}
+  .normas-dgt-content h4{margin:22px 0 8px;color:#fff;font:700 1.12rem/1.3 'Barlow Condensed',sans-serif}
+  .normas-dgt-content p{margin:0 0 14px;color:#dce5eb}
+  .normas-dgt-content ul{margin:0 0 18px;padding-left:22px;color:#dce5eb}
+  .normas-dgt-content li{margin:0 0 9px;padding-left:3px}
+  .normas-dgt-content strong{color:#fff}
+  @media(max-width:600px){.normas-dgt-modal{padding:0}.normas-dgt-dialog{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.normas-dgt-head{padding:10px 12px}.normas-dgt-content{padding:18px 16px}}
+
 </style>
 
 <style id="uc-castellar-map-background">
@@ -81,7 +100,8 @@ body::before {
 .social-header a{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.22);border-radius:50%;color:#e8edf2;background:rgba(255,255,255,.06);transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .social-header a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
 .social-header a:first-child svg{width:17px;height:17px;fill:#fff}
-.social-header a:last-child svg{width:18px;height:18px}
+.social-header a:nth-child(2) svg{width:18px;height:18px}
+.social-header a:nth-child(3) svg{width:19px;height:19px;fill:#fff}
 @media(max-width:700px){.social-header{margin-left:auto;margin-right:10px;gap:7px}.social-header a{width:30px;height:30px}}
 </style>
 </head>
@@ -149,6 +169,9 @@ body::before {
         </a>
         <a href="https://www.instagram.com/uccastellar?bqrl=eXRzMmN2YjZzZWN1" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UC Castellar" title="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.25" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.strava.com/clubs/1440537" target="_blank" rel="noopener noreferrer" aria-label="Club UC Castellar en Strava" title="Strava">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3.2 7.1 16.8h4.1l3-5.8 3 5.8h4.1L14.2 3.2Zm-7.1 13.6L4.6 22h3.8l1.9-3.7H6.9Z"/></svg>
         </a>
       </div>
       <button class="menu-toggle" id="menuBtn" aria-label="Abrir menú">☰</button>
@@ -271,7 +294,10 @@ body::before {
             <h2 class="sec-title">Clasificación y Normas</h2>
             <p class="sec-sub">Clasificación del Campeonato de Cicloturismo 2026 y normas de seguridad en ruta.</p>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-toggle-reglamento">Ver Reglamento</button>
+          <div class="competicion-actions">
+            <button type="button" class="btn btn-primary" id="btn-normas-dgt" aria-haspopup="dialog" aria-controls="normas-dgt-modal">Normas DGT</button>
+            <button type="button" class="btn btn-primary" id="btn-toggle-reglamento">Ver Reglamento</button>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-bottom: 24px;">
@@ -850,5 +876,112 @@ body::before {
       });
     })();
   </script>
+
+  <!-- Ventana emergente con la normativa facilitada -->
+  <div class="normas-dgt-modal" id="normas-dgt-modal" role="dialog" aria-modal="true" aria-labelledby="normas-dgt-titulo" aria-hidden="true">
+    <div class="normas-dgt-dialog">
+      <div class="normas-dgt-head">
+        <h2 class="normas-dgt-title" id="normas-dgt-titulo">Normas de circulación para ciclistas · RGC 2026</h2>
+        <button type="button" class="normas-dgt-close" id="btn-cerrar-normas-dgt" aria-label="Cerrar">×</button>
+      </div>
+      <div class="normas-dgt-content">
+        <h2>Normas de circulación para ciclistas y conductores: guía completa con la reforma del RGC 2026</h2>
+<h3>Reglas de circulación para bicicicletas</h3>
+<p>Respuesta rápida</p>
+<p>Para cumplir las normas de circulación para ciclistas tras el Real Decreto 518/2026, los conductores deben adelantar fuera de poblado reduciendo 20 km/h la velocidad y dejando 1,50 metros laterales, además de guardar 5 metros detrás en ciudad. Los ciclistas ocuparán el centro del carril urbano, el arcén interurbano y llevarán casco obligatorio sin excepciones.</p>
+<p>La llegada del Real Decreto 518/2026, de 24 de junio, cambia las reglas de juego en las vías de España. Esta reforma tiene como gran objetivo proteger a los usuarios vulnerables. Las nuevas reglas buscan una mejor convivencia entre las bicicletas y el resto de vehículos, tanto en ciudad como en carretera. A continuación, te explicamos todos los cambios obligatorios que debes conocer si vas a preparar tu examen o si ya conduces a diario.</p>
+<h3>Claves de convivencia ciclista tras la reforma del RGC 2026</h3>
+<p>En carretera debes bajar tu marcha en 20 km/h y dejar una separación de 1,50 m.</p>
+<p>La bici circula en medio de su carril. El coche debe guardar 5 metros detrás.</p>
+<p>Casco obligatorio en carretera siempre. El reparto urbano exige usar también chaleco.</p>
+<p>Si el primer ciclista entra en el cruce o la rotonda, todo el grupo pasa primero.</p>
+<h3>1. Posición en la vía: por dónde circular en ciudad y carretera</h3>
+<p>La bicicleta es considerada un vehículo. No obstante, su lugar para circular no es igual dentro que fuera de poblado. Para evitar accidentes con peatones y coches, la ley de 2026 separa muy bien estos dos espacios.</p>
+<h4>Circulación en vías urbanas (Artículo 153 del RGC)</h4>
+<p>En ciudad, si no hay un carril bici, el ciclista irá por la calzada. Deberá hacerlo por el centro de su carril si su seguridad lo permite. Esta posición evita que le golpeen con puertas abiertas al pasar y frena los adelantamientos peligrosos en el mismo espacio.</p>
+<p>En calles con varios carriles por sentido, se debe circular por el de la derecha. Solo se usará otro carril para cambiar de dirección o por seguridad. El uso de la vía ciclista es preferente, pero solo resulta obligatorio si está la señal de obligación.</p>
+<p>Como gran avance, los ciclistas pueden avanzar por los lados a los coches parados. El objetivo es que alcancen la zona de espera adelantada. Igualmente, las ciudades pueden autorizar la circulación a doble sentido en las calles limitadas a 30 km/h o menos.</p>
+<h4>Vías de fuera de poblado, autovías y autopistas</h4>
+<p>Fuera de ciudad, las bicis deben usar el arcén derecho si se puede transitar. Si no, ocuparán el borde derecho de la calzada. En bajadas con curvas, pueden entrar en la calzada si lo necesitan para trazar con seguridad (excepto en autovías).</p>
+<p>Se permite ir en fila de dos por el arcén. Sin embargo, deben ir de uno en uno si no hay visibilidad o si causan atascos. Cabe recordar que está prohibido circular por autopistas. En autovías, solo se permite a mayores de 14 años por el arcén, salvo que una señal lo prohíba por seguridad.</p>
+<h3>2. Obligaciones de los conductores de vehículos a motor</h3>
+<p>La reforma del reglamento exige la máxima precaución al resto de usuarios. Un turismo, camión o moto tiene mucha más masa. Por este motivo, el conductor debe seguir pautas muy estrictas al seguir o adelantar a un ciclista.</p>
+<h4>Cómo adelantarlos fuera de poblado (Art. 85.4)</h4>
+<p>En carretera, antes de adelantar a las bicicletas, se debe bajar la velocidad un mínimo de 20 km/h por debajo del límite de la vía. Por ejemplo, en una carretera de 90 km/h, no podrás ir a más de 70 km/h durante la maniobra. Esto busca evitar que el empuje del aire tire al ciclista.</p>
+<p>Asimismo, debes dejar una separación lateral de 1,50 metros como mínimo. Se debe usar el carril contiguo si la calzada tiene varios. Si hay línea continua, se permite invadir el sentido contrario para hacer el paso. Sin embargo, esto solo se hará con total visibilidad y si no viene nadie de frente.</p>
+<h3>3. Preferencias de paso, rotondas y grupos ciclistas</h3>
+<p>Las rotondas y los cruces registran la mayor cantidad de choques. Es clave saber quién tiene la preferencia. A menudo, el automovilista no detecta a tiempo las bicicletas por despistes o por ignorar cómo se mueven en grupo.</p>
+<h4>¿Cuándo tiene prioridad la bicicleta? (Art. 64)</h4>
+<p>Los ciclistas tienen preferencia de paso sobre los vehículos a motor en varios casos:</p>
+<ul class="normas-dgt-list">
+<li><strong>Pasos señalizados:</strong> Al circular por pasos específicos para ellos o por carriles bici.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Giros de otros vehículos:</strong> Cuando un vehículo a motor gira para entrar a otra calle y hay un ciclista cerca.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>En grupo:</strong> Si van en grupo, actúan como una sola unidad. En cuanto el primero inicia el cruce o entra en una glorieta, todo el grupo tiene prioridad. El conductor no puede cortar el paso entre ellos. Para los demás cruces, rigen las señales normales o la regla general de ceder el paso al de la derecha.</li>
+</ul>
+<h3>4. Casco, luces, carga y tasa de alcohol</h3>
+<p>Además de la preferencia, la persona que monta en bicicleta debe llevar un equipamiento de protección en buen estado. Así lo marcan los artículos 18, 22, 118 y 154 de la normativa.</p>
+<h4>Equipo de la bicicleta, luces, pasajeros y prohibiciones</h4>
+<ul class="normas-dgt-list">
+<li><strong>Mecánica e iluminación (Art. 22):</strong> La bicicleta debe llevar timbre y frenos en ambas ruedas. De noche, por túneles o con poca luz, es obligatorio el faro blanco delante y el de color rojo detrás. También debe incorporar un catadióptrico rojo trasero no triangular. Si vas por carretera de noche, debes llevar prendas reflectantes visibles a 150 metros.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Niños y remolques (Art. 154):</strong> El conductor mayor de edad puede llevar a un menor de hasta 22 kg. Deberá hacerlo en un asiento adicional homologado. Se permite arrastrar remolques si dejas un 10 % de margen en el límite de velocidad. No se puede llevar personas dentro del remolque en carretera.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Móviles y cascos:</strong> Está prohibido usar auriculares. Tampoco puedes ir mirando o manipulando el teléfono. La multa es de 200 euros, pero no resta puntos de tu carné.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Alcohol y drogas:</strong> Tienes la obligación de someterte a las pruebas si te lo piden. Se aplican las mismas tasas máximas (0,25 mg/l en aire espirado y 0,0 mg/l si el ciclista es menor ).</li>
+</ul>
+<h3>5. Preguntas frecuentes sobre las normas de circulación para ciclistas</h3>
+<h4>¿Cómo debe adelantar un vehículo a un ciclista en carretera tras la reforma de 2026?</h4>
+<p>Fuera de poblado, el conductor que adelanta a un ciclista o grupo de ciclistas debe dejar un espacio lateral libre de al menos 1,50 metros. Como gran novedad del Real Decreto 518/2026, el vehículo a motor está obligado a reducir su velocidad en mínimo 20 km/h por debajo del límite de la vía antes de iniciar y durante la maniobra.</p>
+<h4>¿Es obligatorio el uso del casco y del chaleco reflectante para todos los ciclistas?</h4>
+<p>El casco de protección homologado y abrochado es obligatorio siempre para todos en vías fuera de poblado (ya no hay excepciones por calor). En ciudad, lo deben llevar los menores de 16 años y quienes realicen una actividad laboral (como repartidores). Además, estos trabajadores deben usar un chaleco reflectante de alta visibilidad.</p>
+<h4>¿Por dónde deben circular las bicicletas en ciudad según el nuevo Título VI del RGC?</h4>
+<p>Si no hay un carril bici, las bicicletas deben ir por la calzada y, de forma preferente, por el centro de su carril. Tienen prohibido circular por las aceras (salvo menores de 12 años si la ordenanza local lo permite). Pueden rebasar vehículos detenidos por la derecha o izquierda para llegar a las zonas de espera adelantada.</p>
+<h3>6. Qué exigen la Ley de Tráfico (TRLTSV) y el Reglamento General de Circulación (RGC)</h3>
+<p>Cumplir las normas de circulación para ciclistas evita multas elevadas y protege la seguridad de todos en la vía.</p>
+<p>Exige reducir la velocidad en al menos 20 km/h al rebasar fuera de poblado y dejar 1,50 metros libres de separación lateral. Adelantar de forma peligrosa o sin respetar el margen de seguridad lateral conlleva una multa grave de 200 euros y la detracción de 6 puntos del permiso de conducir.</p>
+<p>Establece el uso del casco de protección obligatorio en carretera sin excepciones para todo el mundo, y en ciudad para los menores de 16 años y profesionales. También fija la posición preferente del ciclista por el centro del carril urbano y la distancia de 5 metros detrás de una bicicleta.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apertura y cierre de la ventana emergente de Normas DGT.
+    (function () {
+      const modal = document.getElementById('normas-dgt-modal');
+      const abrir = document.getElementById('btn-normas-dgt');
+      const cerrar = document.getElementById('btn-cerrar-normas-dgt');
+      if (!modal || !abrir || !cerrar) return;
+
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        abrir.focus();
+      }
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
 </body>
 </html>
