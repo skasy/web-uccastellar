@@ -34,6 +34,18 @@
 
 
 /* Formulario de contacto con Comunicación */
+/* Ficha de contacto en ventana emergente */
+.contact-modal{position:fixed;inset:0;z-index:11000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,28px);background:rgba(3,8,12,.84);backdrop-filter:blur(5px)}
+.contact-modal.is-open{display:flex}
+.contact-modal-dialog{width:min(760px,100%);max-height:90vh;overflow-y:auto;padding:22px 24px;background:#101820;color:#f4f7f9;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.contact-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.contact-modal-head h3{margin:0}
+.contact-modal-close{flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.contact-modal .contact-form{margin-top:14px}
+.contact-modal .contact-form textarea{min-height:90px}
+body.contact-modal-open{overflow:hidden}
+@media(max-width:600px){.contact-modal{padding:8px;align-items:flex-start}.contact-modal-dialog{max-height:calc(100vh - 16px);padding:16px;border-radius:12px}.contact-modal .contact-form-grid{grid-template-columns:1fr}.contact-modal .contact-form-full{grid-column:auto}}
+
 .contact-form{margin-top:18px}.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact-form label{display:flex;flex-direction:column;gap:7px;color:inherit;font-weight:600;font-size:.92rem}.contact-form input,.contact-form select,.contact-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.2);color:inherit;font:inherit}.contact-form select option{color:#111}.contact-form textarea{resize:vertical;min-height:120px}.contact-form-full{grid-column:1/-1}.contact-form-note{font-size:.84rem;opacity:.82;margin:14px 0}.contact-form button{cursor:pointer}@media(max-width:650px){.contact-form-grid{grid-template-columns:1fr}.contact-form-full{grid-column:auto}}
 
 </style>
@@ -498,6 +510,21 @@
           <div class="box" id="contacto-comunicacion">
             <div>
               <h3>Contacto con Comunicación</h3>
+              <p>¿Tienes alguna consulta o sugerencia? Puedes enviarnos tus datos mediante nuestra ficha de contacto. <strong>El correo electrónico es la vía preferente.</strong></p>
+              <button type="button" class="btn btn-primary" id="abrir-formulario-contacto">Abrir ficha de contacto</button>
+              <p style="margin-top: 18px;">
+                <strong>Teléfono de la persona responsable de la página web:</strong> <a href="tel:+34657981556">+34 657 981 556</a>.<br>
+                Este teléfono corresponde a la persona que lleva la web. Para cualquier consulta, es preferible contactar a través del correo electrónico.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-modal" id="modal-contacto" aria-hidden="true">
+            <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-contacto" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-contacto">Ficha de contacto</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-formulario-contacto" aria-label="Cerrar ventana">&times;</button>
+              </div>
               <p>Rellena esta ficha para que podamos identificar tu consulta y responderte correctamente. <strong>El correo electrónico es la vía de contacto preferente.</strong></p>
               <form id="form-contacto-comunicacion" class="contact-form">
                 <input type="hidden" name="access_key" value="b6bdd4ef-6733-45e4-8f1c-86d838787a22">
@@ -510,16 +537,12 @@
                   <label>Teléfono de contacto<input type="tel" name="telefono" autocomplete="tel" maxlength="30" placeholder="Tu teléfono (opcional)"></label>
                   <label>¿Cómo prefieres que te respondamos? *<select name="respuesta" required><option value="" selected disabled>Selecciona una opción</option><option>Preferentemente por correo electrónico</option><option>Por teléfono</option><option>Me es indiferente</option></select></label>
                   <label class="contact-form-full">Motivo de la consulta *<select name="motivo" required><option value="" selected disabled>Selecciona el motivo</option><option>Consulta sobre la página web</option><option>Información del club</option><option>Comunicar un error o incidencia</option><option>Fotos, noticias o comunicación</option><option>Sugerencia</option><option>Otro motivo</option></select></label>
-                  <label class="contact-form-full">Mensaje *<textarea name="mensaje" rows="5" required maxlength="3000" placeholder="Escribe aquí tu consulta..."></textarea></label>
+                  <label class="contact-form-full">Mensaje *<textarea name="mensaje" rows="4" required maxlength="3000" placeholder="Escribe aquí tu consulta..."></textarea></label>
                 </div>
-                <p class="contact-form-note">Los campos marcados con * son obligatorios. Al enviar, la ficha se remitirá directamente a Comunicación de UC Castellar. No se abrirá ninguna aplicación de correo.</p>
+                <p class="contact-form-note">Los campos marcados con * son obligatorios. La ficha se remitirá directamente a Comunicación de UC Castellar, sin abrir ninguna aplicación de correo.</p>
                 <button type="submit" class="btn btn-primary" id="btn-enviar-contacto">Enviar consulta</button>
                 <p id="resultado-contacto" class="contact-form-note" role="status" aria-live="polite" hidden></p>
               </form>
-              <p style="margin-top: 18px;">
-                <strong>Teléfono de la persona responsable de la página web:</strong> <a href="tel:+34657981556">+34 657 981 556</a>.<br>
-                Este teléfono corresponde a la persona que lleva la web. Para cualquier consulta, es preferible contactar a través del correo electrónico.
-              </p>
             </div>
           </div>
         </div>
@@ -707,6 +730,38 @@
     })();
   </script>
 \n
+
+  <script>
+    // Apertura y cierre de la ficha emergente de contacto.
+    (function () {
+      const modal = document.getElementById('modal-contacto');
+      const abrir = document.getElementById('abrir-formulario-contacto');
+      const cerrar = document.getElementById('cerrar-formulario-contacto');
+      const dialogo = modal && modal.querySelector('.contact-modal-dialog');
+      if (!modal || !abrir || !cerrar || !dialogo) return;
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        abrir.focus();
+      }
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
   <script>
     // Envía la ficha directamente a Comunicación mediante Web3Forms.
     (function () {
