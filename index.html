@@ -67,6 +67,17 @@ body.contact-modal-open{overflow:hidden}
   .normas-dgt-content strong{color:#fff}
   @media(max-width:600px){.normas-dgt-modal{padding:0}.normas-dgt-dialog{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.normas-dgt-head{padding:10px 12px}.normas-dgt-content{padding:18px 16px}}
 
+
+/* Ampliación de fotografías de la galería */
+.gallery-lightbox{position:fixed;inset:0;z-index:13000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(0,0,0,.92);backdrop-filter:blur(6px)}
+.gallery-lightbox.is-open{display:flex}
+.gallery-lightbox-dialog{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(1400px,100%);height:min(92vh,1000px);gap:12px}
+.gallery-lightbox-image{display:block;max-width:100%;max-height:calc(100% - 58px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 65px rgba(0,0,0,.65)}
+.gallery-lightbox-caption{margin:0;max-width:90%;color:#fff;text-align:center;font:600 1rem/1.35 'Inter',sans-serif}
+.gallery-lightbox-close{position:absolute;top:0;right:0;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#e34b32;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+#gallery-track .gallery-card img{cursor:zoom-in}
+@media(max-width:600px){.gallery-lightbox{padding:8px}.gallery-lightbox-dialog{height:94vh}.gallery-lightbox-image{max-height:calc(100% - 54px)}.gallery-lightbox-close{top:4px;right:4px;width:40px;height:40px}}
+
 </style>
 
 <style id="uc-castellar-map-background">
@@ -617,6 +628,16 @@ body::before {
     </section>
   </main>
 
+
+  <!-- Visor emergente para ampliar las fotografías de la galería -->
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" aria-hidden="true">
+    <div class="gallery-lightbox-dialog">
+      <button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Cerrar fotografía">&times;</button>
+      <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="">
+      <p class="gallery-lightbox-caption" id="gallery-lightbox-caption"></p>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
       © <span id="yr"></span> UC Castellar · Unió Ciclista Castellar ·
@@ -979,6 +1000,60 @@ body::before {
       });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
+
+  <script>
+    // Ampliar cualquier fotografía de la galería en una ventana emergente.
+    (function () {
+      const galeria = document.getElementById('gallery-track');
+      const modal = document.getElementById('gallery-lightbox');
+      const imagenGrande = document.getElementById('gallery-lightbox-image');
+      const pie = document.getElementById('gallery-lightbox-caption');
+      const cerrar = document.getElementById('gallery-lightbox-close');
+      if (!galeria || !modal || !imagenGrande || !cerrar) return;
+
+      let imagenActiva = null;
+
+      function abrirImagen(imagen) {
+        imagenActiva = imagen;
+        imagenGrande.src = imagen.currentSrc || imagen.src;
+        imagenGrande.alt = imagen.alt || 'Fotografía de la galería';
+        const titulo = imagen.closest('.gallery-card')?.querySelector('.gallery-caption h3');
+        pie.textContent = titulo?.textContent?.trim() || imagen.alt || '';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        cerrar.focus();
+      }
+
+      function cerrarImagen() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        imagenGrande.removeAttribute('src');
+        if (imagenActiva) imagenActiva.focus?.();
+        imagenActiva = null;
+      }
+
+      galeria.addEventListener('click', function (event) {
+        const imagen = event.target.closest('img');
+        if (imagen && galeria.contains(imagen)) abrirImagen(imagen);
+      });
+      galeria.addEventListener('keydown', function (event) {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('img')) {
+          event.preventDefault();
+          abrirImagen(event.target);
+        }
+      });
+      cerrar.addEventListener('click', cerrarImagen);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarImagen();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarImagen();
       });
     })();
   </script>
