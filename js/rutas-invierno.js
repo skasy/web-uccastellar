@@ -4,14 +4,14 @@ const RUTAS_INVIERNO = {
   temporada: '2026-27',
   pdf: 'docs/rutas-invierno-2026-27.pdf',
   // El aviso se muestra en la portada hasta la fecha indicada (incluida). Para quitarlo, borra la línea o pon aviso: null.
-  aviso: { texto: 'Cena de entrega de trofeos: martes 15 de diciembre.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>Atención a partir de este sábado salimos a las 8:30</strong>', hasta: '2026-12-15' },
+  aviso: { texto: 'Cena de entrega de trofeos: martes 15 de diciembre.                <strong>Atención a partir de este sábado salimos a las 8:30</strong>', hasta: '2026-12-15' },
   etapas: [
     { fecha: '2026-11-07', destino: 'Pobla Llarga', salida: '8:00', km: 100, recorrido: 'Ida por Alzira; vuelta por Algemesí y Sueca.', control_ida: 'Alzira', control_vuelta: 'Algemesí y Palmeretes' },
     { fecha: '2026-11-14', destino: 'Carlet', salida: '8:00', km: 90, recorrido: 'Ida por Almaguer; vuelta por Venta Cabrera y Picasent.', control_ida: 'Bajada Almaguer', control_vuelta: 'Venta Cabrera' },
     { fecha: '2026-11-21', destino: 'Macastre', salida: '8:00', km: 90, recorrido: 'Ida por Torrente y Turis; vuelta por Venta Cabrera y Picasent.', control_ida: 'Venta Cabrera', control_vuelta: 'Venta Cabrera' },
     { fecha: '2026-11-28', destino: 'Tous', salida: '8:00', km: 110, recorrido: 'Ida por Alzira y Alberique; vuelta por Algemesí y Sueca.', control_ida: 'Alzira', control_vuelta: 'Alzira y Palmeretes' },
     { fecha: '2026-12-05', destino: 'Benicull', salida: '8:30', km: 90, recorrido: 'Ida por Silla y Algemesí, dirección Horno Carrascosa (desvío izquierda); vuelta por Sueca.', control_ida: 'Algemesí', control_vuelta: 'Palmeretes' },
-    { fecha: '2026-12-12', destino: 'Chiva', salida: '8:30', km: 90, recorrido: 'Ida por Torrente y Cortichelles; vuelta por Venta Cabrera y Picasent.', control_ida: 'Venta Cabrera', control_vuelta: 'Venta Cabrera' },
+    { fecha: '2026-12-12', destino: 'Chiva – Cortichelles', salida: '8:30', km: 87.4, desnivel: 691, gpx: 'gpx/invierno-2026/chiva-cortichelles.gpx', recorrido: 'Ida por Torrente y Cortichelles; vuelta por Venta Cabrera y Picasent.', control_ida: 'Venta Cabrera', control_vuelta: 'Venta Cabrera' },
     { fecha: '2026-12-19', destino: 'Carlet', salida: '8:30', km: 90, recorrido: 'Ida por Almaguer; vuelta por Venta Cabrera y Picasent.', control_ida: 'Bajada Almaguer', control_vuelta: 'Venta Cabrera' },
     { fecha: '2026-12-26', destino: 'Alberique', salida: '8:30', km: 90, recorrido: 'Ida por Alzira; vuelta por Algemesí y Sueca.', control_ida: 'Alzira', control_vuelta: 'Algemesí, Sueca y Palmeretes' },
     { fecha: '2027-01-02', destino: 'Montroy', salida: '8:30', km: 100, recorrido: 'Ida por Almaguer y cruce de Dos Aguas; vuelta por Venta Cabrera y Picasent.', control_ida: 'Almaguer', control_vuelta: 'Venta Cabrera y rotonda de Picasent' },

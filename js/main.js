@@ -61,7 +61,7 @@ if (cerrarCampeonato) cerrarCampeonato.addEventListener('click', () => mostrarCa
 if (typeof RUTAS_INVIERNO !== 'undefined') {
   const R = RUTAS_INVIERNO;
   const etapas = [...R.etapas].sort((a, b) => a.fecha.localeCompare(b.fecha));
-  const sig = etapas.find(e => e.fecha >= hoy);
+  const sig = etapas.find(e => e.fecha > hoy);
 
   // Portada: próxima ruta
   if (sig) {
@@ -69,6 +69,12 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
     $('nr-titulo').innerHTML = `Castellar – <span>${esc(sig.destino)}</span> – Castellar`;
     $('nr-desc').textContent = `Salida oficial desde el punto de encuentro habitual en Castellar. ${sig.recorrido}`;
     $('nr-km').textContent = `${sig.km} km`;
+    const enlaceGpx = $('nr-gpx');
+    if (enlaceGpx) {
+      if (sig.gpx) { enlaceGpx.href = sig.gpx; enlaceGpx.hidden = false; }
+      else { enlaceGpx.hidden = true; }
+    }
+    $('nr-desnivel').textContent = sig.desnivel ? `+${sig.desnivel} m` : 'Desnivel no indicado';
     $('nr-salida').textContent = `${sig.salida} h`;
     $('nr-ci').textContent = sig.control_ida;
     $('nr-cv').textContent = sig.control_vuelta;
@@ -86,7 +92,7 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
 
   // Pestaña "Próximas salidas": solo las tres siguientes, en tarjetas pequeñas
   // Se omite la primera (ya sale como "Próxima ruta" en la portada)
-  const prox = numeradas.filter(e => e.fecha >= hoy).slice(1, 4);
+  const prox = numeradas.filter(e => e.fecha > hoy).slice(1, 4);
   $('proximas').innerHTML = prox.length
     ? `<div class="minis">${prox.map(e => `<article class="mini">
         <div class="date"><b>${diaN(e.fecha)}</b><small>${esc(mesC(e.fecha))}</small></div>
@@ -103,7 +109,7 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
     const km = l.reduce((s, e) => s + e.km, 0);
     t += `<tr class="mes"><td colspan="3">${esc(mesAnio(m + '-01'))} · Salida ${esc(l[0].salida)} h · ${l.length} etapas · ${miles(km)} km</td></tr>`;
     t += l.map(e => {
-      const pasada = e.fecha < hoy;
+      const pasada = e.fecha <= hoy;
       const cls = pasada ? 'past' : (sig && e.fecha === sig.fecha ? 'next' : '');
       return `<tr class="${cls}"><td><b>${esc(corta(e.fecha))}</b><br><span class="meta">${esc(e.salida)} h</span></td>
         <td><b>${esc(e.destino)}</b>${pasada ? ' <span class="tag">Realizada</span>' : ''}<br>
