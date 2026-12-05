@@ -4,7 +4,7 @@ const RUTAS_INVIERNO = {
   temporada: '2026-27',
   pdf: 'docs/rutas-invierno-2026-27.pdf',
   // El aviso se muestra en la portada hasta la fecha indicada (incluida). Para quitarlo, borra la línea o pon aviso: null.
-  aviso: { texto: 'Cena de entrega de trofeos: martes 15 de diciembre.                <strong>Atención a partir de este sábado salimos a las 8:30</strong>', hasta: '2026-12-15' },
+  aviso: { texto: 'Cena de entrega de trofeos: martes 15 de diciembre.', hasta: '2026-12-15' },
   etapas: [
     { fecha: '2026-11-07', destino: 'Pobla Llarga', salida: '8:00', km: 100, recorrido: 'Ida por Alzira; vuelta por Algemesí y Sueca.', control_ida: 'Alzira', control_vuelta: 'Algemesí y Palmeretes' },
     { fecha: '2026-11-14', destino: 'Carlet', salida: '8:00', km: 90, recorrido: 'Ida por Almaguer; vuelta por Venta Cabrera y Picasent.', control_ida: 'Bajada Almaguer', control_vuelta: 'Venta Cabrera' },
