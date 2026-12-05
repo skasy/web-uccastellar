@@ -67,7 +67,7 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
   if (sig) {
     $('nr-fecha').textContent = `${larga(sig.fecha)} · Salida ${sig.salida} h`;
     $('nr-titulo').innerHTML = `Castellar – <span>${esc(sig.destino)}</span> – Castellar`;
-    $('nr-desc').textContent = `Salida oficial desde el punto de encuentro habitual en Castellar. ${sig.recorrido}`;
+    $('nr-desc').textContent = `Salida oficial desde el punto de encuentro habitual en la Alcaldia de Castellar. ${sig.recorrido}`;
     $('nr-km').textContent = `${sig.km} km`;
     const enlaceGpx = $('nr-gpx');
     if (enlaceGpx) {
