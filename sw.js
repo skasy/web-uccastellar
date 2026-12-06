@@ -1,5 +1,5 @@
-const CACHE_NAME = 'uc-castellar-pwa-v7';
-const APP_SHELL = ['./', './index.html'];
+const CACHE_NAME = 'uc-castellar-pwa-v10';
+const APP_SHELL = ['./', './index.html', './privacidad.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

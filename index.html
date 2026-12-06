@@ -126,6 +126,7 @@ body::before {
         <div class="brand-text">
           <span>UC Castellar</span>
           <span class="brand-sub">Unió Ciclista Castellar</span>
+          <span class="brand-type">Ciclismo de carretera</span>
         </div>
       </a>
 
@@ -168,7 +169,18 @@ body::before {
             <div class="dropdown-inner">
               <a href="#club">Historia</a>
               <a href="#club">Sede social</a>
+              <a href="#uniformes">Nuestros uniformes</a>
               <a href="#contacto">Contacto</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item membership-nav-item">
+          <a href="#" class="nav-link membership-nav-link" id="nav-hazte-socio" aria-haspopup="true" aria-expanded="false">Únete al Club ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#" id="nav-alta-socio">Hazte socio</a>
+              <a href="#" id="nav-prueba-salida">Prueba una salida</a>
             </div>
           </div>
         </li>
@@ -598,6 +610,42 @@ body::before {
             </div>
           </div>
 
+          <!-- Formulario emergente para nuevas altas de socios -->
+          <div class="contact-modal membership-modal" id="modal-alta-socio" aria-hidden="true">
+            <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-alta-socio" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-alta-socio">Solicitud para hacerse socio</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-alta-socio" aria-label="Cerrar ventana">&times;</button>
+              </div>
+              <p>Rellena tus datos y nos pondremos en contacto contigo para continuar con el alta en la Unió Ciclista Castellar.</p>
+              <form id="form-alta-socio" class="contact-form">
+                <input type="hidden" name="access_key" value="b6bdd4ef-6733-45e4-8f1c-86d838787a22">
+                <input type="hidden" name="subject" value="Nueva solicitud para hacerse socio - UC Castellar">
+                <input type="hidden" name="from_name" value="Web UC Castellar - Altas de socios">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+                <div class="contact-form-grid">
+                  <label>Nombre *<input type="text" name="nombre" autocomplete="given-name" required maxlength="80" placeholder="Tu nombre"></label>
+                  <label>Apellidos *<input type="text" name="apellidos" autocomplete="family-name" required maxlength="120" placeholder="Tus apellidos"></label>
+                  <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="tunombre@ejemplo.com"></label>
+                  <label>Teléfono *<input type="tel" name="telefono" autocomplete="tel" required maxlength="30" placeholder="Tu teléfono"></label>
+                  <label>Edad *<input type="number" name="edad" inputmode="numeric" min="1" max="120" required placeholder="Edad"></label>
+                  <label>Sexo
+                    <select name="sexo">
+                      <option value="" selected>Prefiero no indicarlo</option>
+                      <option value="Mujer">Mujer</option>
+                      <option value="Hombre">Hombre</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                  </label>
+</div>
+                <p class="contact-form-note">Los campos marcados con * son obligatorios. Consulta cómo trataremos tus datos en nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Si eres menor de edad, necesitaremos la autorización de tu madre, padre o tutor legal.</p>
+                <label class="membership-consent"><input type="checkbox" name="consentimiento" value="Consiento el tratamiento de mis datos para gestionar la solicitud de alta" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y consiento el tratamiento de mis datos para gestionar esta solicitud y contactar conmigo. *</label>
+                <button type="submit" class="btn btn-primary" id="btn-enviar-alta-socio">Enviar solicitud</button>
+                <p id="resultado-alta-socio" class="contact-form-note" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+
           <div class="contact-modal" id="modal-contacto" aria-hidden="true">
             <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-contacto" tabindex="-1">
               <div class="contact-modal-head">
@@ -618,13 +666,41 @@ body::before {
                   <label class="contact-form-full">Motivo de la consulta *<select name="motivo" required><option value="" selected disabled>Selecciona el motivo</option><option>Consulta sobre la página web</option><option>Información del club</option><option>Comunicar un error o incidencia</option><option>Fotos, noticias o comunicación</option><option>Sugerencia</option><option>Otro motivo</option></select></label>
                   <label class="contact-form-full">Mensaje *<textarea name="mensaje" rows="4" required maxlength="3000" placeholder="Escribe aquí tu consulta..."></textarea></label>
                 </div>
-                <p class="contact-form-note">Los campos marcados con * son obligatorios. La ficha se remitirá directamente a Comunicación de UC Castellar, sin abrir ninguna aplicación de correo.</p>
+                <p class="contact-form-note">Los campos marcados con * son obligatorios. Al enviar la ficha, tus datos se utilizarán para responder a tu consulta. Consulta nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
+                <label class="membership-consent"><input type="checkbox" name="consentimiento" value="He leído la política de privacidad y consiento el tratamiento de mis datos para responder a esta consulta" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y consiento el tratamiento de mis datos para responder a esta consulta. *</label>
                 <button type="submit" class="btn btn-primary" id="btn-enviar-contacto">Enviar consulta</button>
                 <p id="resultado-contacto" class="contact-form-note" role="status" aria-live="polite" hidden></p>
               </form>
             </div>
           </div>
         </div>
+        <!-- Nuestros uniformes -->
+        <section id="uniformes" class="uniformes-section" aria-labelledby="uniformes-title">
+          <div class="uniformes-heading">
+            <h2 class="sec-title" id="uniformes-title">Nuestros uniformes</h2>
+            <p class="sec-sub">Conoce la equipación de la Unió Ciclista Castellar.</p>
+          </div>
+          <div class="uniformes-grid">
+            <article class="uniforme-card">
+              <div class="uniforme-video-wrap">
+                <video controls playsinline preload="metadata" aria-label="Vídeo de la equipación de UC Castellar, vídeo 1">
+                  <source src="videos/uniforme-1.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este vídeo.
+                </video>
+              </div>
+              <h3>Equipación UC Castellar</h3>
+            </article>
+            <article class="uniforme-card">
+              <div class="uniforme-video-wrap">
+                <video controls playsinline preload="metadata" aria-label="Vídeo de la equipación de UC Castellar, vídeo 2">
+                  <source src="videos/uniforme-2.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este vídeo.
+                </video>
+              </div>
+              <h3>La equipación en detalle</h3>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -639,9 +715,46 @@ body::before {
     </div>
   </div>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      © <span id="yr"></span> UC Castellar · Unió Ciclista Castellar ·
+      <div class="footer-collaborators">
+        <h2>Colaboran con UC Castellar</h2>
+        <div class="footer-collaborators-grid" aria-label="Entidades colaboradoras">
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/alcaldia-castellar-oliveral.jpg" alt="Alcaldía de Castellar-L’Oliveral" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/cooperativa-electrica-castellar.jpg" alt="Cooperativa Eléctrica de Castellar, S.C.V." loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/consum.webp" alt="Consum, juntos es cooperativa" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/jamones-peiro.jpg" alt="Jamones Peiró" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/granja-rinya.jpg" alt="Granja RinYa" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/vedat-mediterraneo.jpg" alt="Vedat Mediterráneo" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/transbonafont.jpg" alt="Transbonafont, S.L. e Ivan-Trans 2002, S.L." loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/velarte.jpg" alt="Panadería Mediterránea Velarte" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/bar-scotty.jpg" alt="Bar Scotty" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/hostal-el-canario.jpg" alt="Hostal Restaurante El Canario" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        © <span id="yr"></span> UC Castellar · Unió Ciclista Castellar · <a href="privacidad.html">Política de privacidad</a>
+      </div>
     </div>
   </footer>
 
@@ -837,7 +950,17 @@ body::before {
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('contact-modal-open');
-        abrir.focus();
+        if (modal.dataset.volverCabecera === 'true') {
+          delete modal.dataset.volverCabecera;
+          const cabecera = document.querySelector('header');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (cabecera) {
+            cabecera.setAttribute('tabindex', '-1');
+            cabecera.focus({ preventScroll: true });
+          }
+        } else {
+          abrir.focus();
+        }
       }
       abrir.addEventListener('click', abrirModal);
       cerrar.addEventListener('click', cerrarModal);
@@ -851,6 +974,95 @@ body::before {
   </script>
 
   <script>
+    // Accesos del desplegable "Hazte socio".
+    (() => {
+      const navAlta = document.getElementById('nav-alta-socio');
+      const navPrueba = document.getElementById('nav-prueba-salida');
+      const modalAlta = document.getElementById('modal-alta-socio');
+      const cerrarAlta = document.getElementById('cerrar-alta-socio');
+      const abrirContacto = document.getElementById('abrir-formulario-contacto');
+
+      function abrirModal(modal, cerrar) {
+        if (!modal) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        if (cerrar) cerrar.focus();
+      }
+      function cerrarModal(modal, botonRetorno) {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        if (botonRetorno) botonRetorno.focus();
+      }
+
+      navAlta?.addEventListener('click', event => {
+        event.preventDefault();
+        abrirModal(modalAlta, cerrarAlta);
+      });
+      navPrueba?.addEventListener('click', event => {
+        event.preventDefault();
+        // Reutiliza la ficha de contacto existente; al cerrarla se vuelve a la cabecera.
+        const modalContacto = document.getElementById('modal-contacto');
+        if (modalContacto) modalContacto.dataset.volverCabecera = 'true';
+        if (abrirContacto) abrirContacto.click();
+      });
+      cerrarAlta?.addEventListener('click', () => cerrarModal(modalAlta, navAlta));
+      modalAlta?.addEventListener('click', event => {
+        if (event.target === modalAlta) cerrarModal(modalAlta, navAlta);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modalAlta?.classList.contains('is-open')) {
+          cerrarModal(modalAlta, navAlta);
+        }
+      });
+    })();
+
+    // Envío de solicitudes de alta a Comunicación mediante el mismo servicio de la ficha de contacto.
+    (() => {
+      const form = document.getElementById('form-alta-socio');
+      const boton = document.getElementById('btn-enviar-alta-socio');
+      const resultado = document.getElementById('resultado-alta-socio');
+      if (!form || !boton || !resultado) return;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const textoOriginal = boton.textContent;
+        boton.disabled = true;
+        boton.textContent = 'Enviando…';
+        resultado.hidden = false;
+        resultado.textContent = 'Enviando tu solicitud. Espera un momento, por favor.';
+
+        const datos = new FormData(form);
+        datos.set('subject', 'Nueva solicitud para hacerse socio - UC Castellar');
+        datos.set('from_name', 'Web UC Castellar - Altas de socios');
+
+        try {
+          const respuesta = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: datos,
+            headers: { 'Accept': 'application/json' }
+          });
+          const contenido = await respuesta.json();
+          const correcto = respuesta.ok && (contenido.success === true || contenido.body?.success === true);
+          if (!correcto) throw new Error(contenido.message || contenido.body?.message || 'No se ha podido enviar la solicitud.');
+
+          resultado.textContent = '¡Solicitud enviada correctamente! Gracias por tu interés en UC Castellar.';
+          resultado.style.color = '#7ed99a';
+          form.reset();
+        } catch (error) {
+          resultado.textContent = 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a uccastellar@gmail.com.';
+          resultado.style.color = '#ffb0a8';
+        } finally {
+          boton.disabled = false;
+          boton.textContent = textoOriginal;
+        }
+      });
+    })();
+
     // Envía la ficha directamente a Comunicación mediante Web3Forms.
     (function () {
       const form = document.getElementById('form-contacto-comunicacion');
