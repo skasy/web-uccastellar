@@ -20,17 +20,6 @@
 .route-elevation-card{margin:22px 0 24px;padding:0;border:0;background:transparent}.elevation-chart-wrap{display:none}.elevation-loading{display:none}
 
 /* Ventana emergente de Ciclima */
-.ciclima-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(3,8,12,.82);backdrop-filter:blur(5px)}
-.ciclima-modal.is-open{display:flex}
-.ciclima-dialog{width:min(1180px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;background:#101820;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
-.ciclima-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;color:#fff;background:#17232d}
-.ciclima-modal-title{margin:0;font:700 1.15rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.ciclima-modal-actions{display:flex;align-items:center;gap:12px}
-.ciclima-external{color:#fff;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
-.ciclima-close{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:26px;line-height:1;cursor:pointer}
-.ciclima-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
-.ciclima-modal-note{margin:0;padding:8px 14px;color:#dce5eb;background:#17232d;font-size:.78rem}
-@media(max-width:600px){.ciclima-modal{padding:0}.ciclima-dialog{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.ciclima-modal-head{padding:10px 12px}.ciclima-modal-title{font-size:1rem}.ciclima-external{font-size:.76rem}}
 
 
 /* Formulario de contacto con Comunicación */
@@ -77,6 +66,16 @@ body.contact-modal-open{overflow:hidden}
 .gallery-lightbox-close{position:absolute;top:0;right:0;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#e34b32;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 #gallery-track .gallery-card img{cursor:zoom-in}
 @media(max-width:600px){.gallery-lightbox{padding:8px}.gallery-lightbox-dialog{height:94vh}.gallery-lightbox-image{max-height:calc(100% - 54px)}.gallery-lightbox-close{top:4px;right:4px;width:40px;height:40px}}
+
+
+
+/* Ciclima integrado directamente en la ficha de Próxima ruta */
+.route-embed{margin:22px 0 20px;border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;background:#101820}
+.route-embed[hidden]{display:none!important}
+.route-embed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#17232d;color:#fff;font-size:.92rem;font-weight:700}
+.route-embed-head a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.route-embed iframe{display:block;width:100%;height:520px;border:0;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){.route-embed{margin:18px 0}.route-embed iframe{height:430px}.route-embed-head{padding:9px 11px}}
 
 </style>
 
@@ -221,12 +220,21 @@ body::before {
             <div class="spec-item"><span class="spec-label">Control de vuelta</span><span class="spec-value" id="nr-cv">—</span></div>
           </div>
 
+          <!-- Visor de Ciclima integrado: la URL se carga desde js/rutas-invierno.js -->
+          <div class="route-embed" id="route-embed" hidden>
+            <div class="route-embed-head">
+              <span>Previsión meteorológica y recorrido · Ciclima</span>
+              <a id="route-ciclima-external" href="#" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+            </div>
+            <iframe id="route-ciclima-frame" title="Previsión meteorológica y recorrido de la próxima ruta en Ciclima" loading="lazy" scrolling="yes" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
           <div class="btn-row">
             <a href="#salidas" data-open-tab="calendario" class="btn btn-primary">Calendario completo</a>
             <a href="docs/rutas-invierno-2026-27.pdf" class="btn" download>Descargar PDF</a>
-        <a href="gpx/invierno-2026/chiva-cortichelles.gpx" class="btn" id="nr-gpx" download>Descargar GPX</a>
+        <a href="#" class="btn" id="nr-gpx" download hidden>Descargar GPX</a>
             <a href="#competicion" class="btn">Ver clasificación</a>
-            <a href="https://ciclima.es/s/IKpWR1sdgEvbdYzlgPickA" class="btn" id="btn-ciclima" aria-haspopup="dialog" aria-controls="ciclima-modal">Ver tiempo en Ciclima</a>
+            <a href="#" class="btn" id="btn-ciclima" target="_blank" rel="noopener noreferrer" hidden>Ver tiempo en Ciclima</a>
           </div>
           <p class="notice" id="aviso" hidden></p>
         </div>
@@ -864,54 +872,6 @@ body::before {
     }
   </script>
   
-
-  <div class="ciclima-modal" id="ciclima-modal" role="dialog" aria-modal="true" aria-labelledby="ciclima-modal-title" aria-hidden="true">
-    <div class="ciclima-dialog" role="document">
-      <div class="ciclima-modal-head">
-        <h2 class="ciclima-modal-title" id="ciclima-modal-title">Previsión meteorológica · Ciclima</h2>
-        <div class="ciclima-modal-actions">
-          <a class="ciclima-external" href="https://ciclima.es/s/k3RTsSbtXJqgQoHf-RRkkA" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
-          <button type="button" class="ciclima-close" id="ciclima-close" aria-label="Cerrar ventana">×</button>
-        </div>
-      </div>
-      <iframe class="ciclima-frame" id="ciclima-frame" title="Datos meteorológicos de Ciclima" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p class="ciclima-modal-note">Si los datos no aparecen aquí, utiliza «Abrir aparte» para consultarlos directamente en Ciclima.</p>
-    </div>
-  </div>
-
-  <script>
-    (() => {
-      const trigger = document.getElementById('btn-ciclima');
-      const modal = document.getElementById('ciclima-modal');
-      const frame = document.getElementById('ciclima-frame');
-      const close = document.getElementById('ciclima-close');
-      if (!trigger || !modal || !frame || !close) return;
-      const url = trigger.href;
-      let previousFocus = null;
-      function openModal(event) {
-        event.preventDefault();
-        previousFocus = document.activeElement;
-        if (!frame.src) frame.src = url;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        close.focus();
-      }
-      function closeModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (previousFocus) previousFocus.focus();
-      }
-      trigger.addEventListener('click', openModal);
-      close.addEventListener('click', closeModal);
-      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
-      });
-    })();
-  </script>
-
 
   <script>
     // Acceso sencillo al apartado privado de Pruebas.

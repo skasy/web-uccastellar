@@ -78,6 +78,39 @@ if (typeof RUTAS_INVIERNO !== 'undefined') {
     $('nr-salida').textContent = `${sig.salida} h`;
     $('nr-ci').textContent = sig.control_ida;
     $('nr-cv').textContent = sig.control_vuelta;
+
+    // Ciclima integrado en la ficha: la URL procede de la etapa seleccionada
+    // en js/rutas-invierno.js, por lo que solo hay que actualizar ese archivo cada sábado.
+    const btnCiclima = $('btn-ciclima');
+    const visorCiclima = $('route-embed');
+    const frameCiclima = $('route-ciclima-frame');
+    const enlaceCiclimaExterno = $('route-ciclima-external');
+    const urlCiclima = typeof sig.ciclima === 'string' ? sig.ciclima.trim() : '';
+    let ciclimaValido = false;
+    try {
+      const parsed = new URL(urlCiclima);
+      ciclimaValido = parsed.protocol === 'https:' && parsed.hostname === 'ciclima.es';
+    } catch (_) { /* Enlace vacío o no válido: el visor permanece oculto. */ }
+
+    if (visorCiclima) visorCiclima.hidden = !ciclimaValido;
+    if (frameCiclima) {
+      if (ciclimaValido) {
+        // Evita recargar el iframe si ya contiene la URL de esta etapa.
+        if (frameCiclima.getAttribute('src') !== urlCiclima) frameCiclima.src = urlCiclima;
+      } else {
+        frameCiclima.removeAttribute('src');
+      }
+    }
+    if (btnCiclima) {
+      btnCiclima.hidden = !ciclimaValido;
+      if (ciclimaValido) btnCiclima.href = urlCiclima;
+      else btnCiclima.removeAttribute('href');
+    }
+    if (enlaceCiclimaExterno) {
+      enlaceCiclimaExterno.hidden = !ciclimaValido;
+      if (ciclimaValido) enlaceCiclimaExterno.href = urlCiclima;
+      else enlaceCiclimaExterno.removeAttribute('href');
+    }
   } else {
     $('nr-fecha').textContent = `Temporada ${R.temporada} finalizada`;
     $('nr-titulo').innerHTML = 'Hasta la <span>próxima</span> temporada';
