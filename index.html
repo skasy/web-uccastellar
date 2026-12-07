@@ -19,6 +19,14 @@
 <style>
 .route-elevation-card{margin:22px 0 24px;padding:0;border:0;background:transparent}.elevation-chart-wrap{display:none}.elevation-loading{display:none}
 
+
+/* Mapa emergente para llegar a la Sede Social */
+.map-modal-dialog{width:min(1000px,100%)}
+.map-modal-frame{width:100%;height:min(58vh,560px);min-height:280px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#fff}
+.map-modal-frame iframe{display:block;width:100%;height:100%;border:0}
+.map-modal-actions{margin-top:16px}
+@media(max-width:600px){.map-modal-frame{height:55vh;min-height:260px}.map-modal-actions .btn{width:100%;text-align:center}}
+
 /* Ventana emergente de Ciclima */
 
 
@@ -601,7 +609,24 @@ body::before {
                 <strong>Dirección:</strong> Carrer de Leonor Perales Poetessa, 6, Pobles del Sud, 46026 València, Valencia.
               </p>
               <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-como-llegar" aria-haspopup="dialog" aria-controls="modal-como-llegar">Cómo llegar</button>
                 <a href="https://sites.google.com/view/uccastellar/inicio" target="_blank" rel="noopener" class="btn">Web anterior</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-modal" id="modal-como-llegar" aria-hidden="true">
+            <div class="contact-modal-dialog map-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-como-llegar" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-como-llegar">Cómo llegar a la Sede Social</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-como-llegar" aria-label="Cerrar ventana">&times;</button>
+              </div>
+              <p>Ayuntamiento de Castellar-L’Oliveral. Nuestra sede social está situada en la parte trasera del edificio.</p>
+              <div class="map-modal-frame">
+                <iframe title="Mapa del Ayuntamiento de Castellar-L’Oliveral" src="https://www.google.com/maps?q=Ajuntament%20de%20Castellar-L%27Oliveral%2C%20Carrer%20de%20Leonor%20Perales%20Poetessa%2C%206%2C%2046026%20Val%C3%A8ncia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+              <div class="btn-row map-modal-actions">
+                <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ajuntament%20de%20Castellar-L%27Oliveral%2C%20Carrer%20de%20Leonor%20Perales%20Poetessa%2C%206%2C%2046026%20Val%C3%A8ncia" target="_blank" rel="noopener noreferrer">Iniciar navegación en Google Maps</a>
               </div>
             </div>
           </div>
@@ -1230,6 +1255,39 @@ body::before {
       });
     })();
   </script>
+
+  <script>
+    // Apertura y cierre del mapa para llegar a la Sede Social.
+    (function () {
+      const modal = document.getElementById('modal-como-llegar');
+      const abrir = document.getElementById('btn-como-llegar');
+      const cerrar = document.getElementById('cerrar-como-llegar');
+      if (!modal || !abrir || !cerrar) return;
+
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        abrir.focus();
+      }
+
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
 
 </body>
 </html>
