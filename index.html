@@ -193,6 +193,10 @@ body::before {
         </li>
       </ul>
 
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo día" title="Cambiar tema" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-label">Modo día</span>
+      </button>
+
       <div class="social-header" aria-label="Redes sociales de UC Castellar">
         <a href="https://www.facebook.com/groups/404707686252108/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UC Castellar" title="Facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.7V3.14C16.5 3.05 15.5 3 14.33 3c-2.45 0-4.13 1.5-4.13 4.25V9.6H7.42v3.2h2.78V21z"/></svg>
@@ -1289,5 +1293,35 @@ body::before {
   </script>
 
 
+  <script>
+    // Selector de tema: conserva la elección en este dispositivo.
+    (function () {
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const saved = localStorage.getItem('uc-castellar-theme');
+      const initial = saved === 'light' ? 'light' : 'dark';
+
+      function applyTheme(theme) {
+        const light = theme === 'light';
+        root.setAttribute('data-theme', light ? 'light' : 'dark');
+        if (button) {
+          button.setAttribute('aria-pressed', light ? 'true' : 'false');
+          button.setAttribute('aria-label', light ? 'Cambiar a modo noche' : 'Cambiar a modo día');
+          button.innerHTML = light
+            ? '<span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-label">Modo noche</span>'
+            : '<span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-label">Modo día</span>';
+        }
+        if (metaTheme) metaTheme.setAttribute('content', light ? '#f3f5f7' : '#0b0d10');
+      }
+
+      applyTheme(initial);
+      if (button) button.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('uc-castellar-theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>

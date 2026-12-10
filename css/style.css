@@ -1155,3 +1155,117 @@ button.calendar-day:hover { background: rgba(250,204,21,.1); border-color: rgba(
     grid-column: 1 / -1;
   }
 }
+
+/* ==========================================================
+   TEMA CLARO / OSCURO — UC CASTELLAR
+   El modo oscuro conserva el diseño original. El modo claro
+   adapta superficies, textos, bordes y elementos interactivos.
+   ========================================================== */
+:root {
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #e9edf1;
+  --text: #202832;
+  --muted: #647180;
+  --border: rgba(25, 38, 52, .14);
+  --card: #ffffff;
+}
+html[data-theme="light"] body { background: var(--bg); color: var(--text); }
+html[data-theme="light"] header {
+  background-color: rgba(255,255,255,.94);
+  border-bottom-color: var(--border);
+  box-shadow: 0 3px 14px rgba(20,35,50,.07);
+}
+html[data-theme="light"] .nav-link { color: #263442; }
+html[data-theme="light"] .nav-link:hover { background: rgba(20,35,50,.07); color: #a7193e; }
+html[data-theme="light"] .dropdown-inner,
+html[data-theme="light"] .uniforme-card,
+html[data-theme="light"] .marchas-month-card,
+html[data-theme="light"] .gallery-card {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: 0 8px 24px rgba(25,38,52,.09);
+}
+html[data-theme="light"] .dropdown-inner a { color: #526170; }
+html[data-theme="light"] .dropdown-inner a:hover { background: #edf1f5; color: #a7193e; }
+html[data-theme="light"] .next-route-card,
+html[data-theme="light"] .box,
+html[data-theme="light"] .mini,
+html[data-theme="light"] .tab-panel,
+html[data-theme="light"] .calendar-wrap,
+html[data-theme="light"] .calendar-agenda-item,
+html[data-theme="light"] .marcha-mes-2027,
+html[data-theme="light"] .marchas-calendar-event,
+html[data-theme="light"] .gallery-caption,
+html[data-theme="light"] .club-card,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] .section-card {
+  color: var(--text);
+  border-color: var(--border);
+}
+html[data-theme="light"] .next-route-card { background: linear-gradient(145deg,#fff,#edf1f5); }
+html[data-theme="light"] .btn:hover { background: #e5eaf0; }
+html[data-theme="light"] .nav-link,
+html[data-theme="light"] .social-header a { color: #263442; }
+html[data-theme="light"] .social-header a { border-color: rgba(25,38,52,.2); background: rgba(25,38,52,.05); }
+html[data-theme="light"] .social-header a svg { fill: currentColor; }
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: #202832;
+  background: #fff;
+  border-color: #cbd3dc;
+}
+html[data-theme="light"] .marchas-calendar-event,
+html[data-theme="light"] .calendar-agenda-item { border-color: var(--border); }
+html[data-theme="light"] .gallery-card-note { background: linear-gradient(145deg,#e7eef5,#fff); }
+html[data-theme="light"] .uniforme-video-wrap { background: #dce2e8; }
+html[data-theme="light"] .social-header a:first-child svg,
+html[data-theme="light"] .social-header a:nth-child(3) svg { fill: currentColor; }
+html[data-theme="light"] .menu-toggle { color: var(--text); }
+html[data-theme="light"] .section-subtitle,
+html[data-theme="light"] .gallery-caption p,
+html[data-theme="light"] .marchas-empty-month,
+html[data-theme="light"] .marchas-month-count,
+html[data-theme="light"] .marchas-event-detail { color: var(--muted); }
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] table { color: var(--text); }
+html[data-theme="light"] th { background: #e8edf2; color: #263442; }
+html[data-theme="light"] td { border-color: var(--border); }
+html[data-theme="light"] .modal-content,
+html[data-theme="light"] .modal-box,
+html[data-theme="light"] .popup-content { background: #fff; color: var(--text); }
+html[data-theme="light"] .modal-overlay { background: rgba(18,28,40,.62); }
+
+.theme-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  color: #f4f6f8;
+  font: 600 .78rem 'Inter',sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px); background: rgba(255,255,255,.15); }
+.theme-toggle .theme-icon { font-size: 1rem; line-height: 1; }
+html[data-theme="light"] .theme-toggle {
+  color: #263442;
+  border-color: rgba(25,38,52,.2);
+  background: rgba(25,38,52,.06);
+}
+html[data-theme="light"] .theme-toggle:hover { background: rgba(25,38,52,.12); }
+@media (max-width: 700px) {
+  .theme-toggle { min-height: 32px; padding: 6px 9px; font-size: .72rem; gap: 5px; }
+}
