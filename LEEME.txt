@@ -1,9 +1,0 @@
-CAMBIO: Ciclima integrado dentro de Próxima ruta
-
-Archivos incluidos:
-- index.html
-- js/main.js
-
-Sustituye estos dos archivos en la raíz de la web y en la carpeta js, respectivamente.
-No es necesario modificar js/rutas-invierno.js: el visor lee automáticamente la propiedad ciclima de la próxima etapa.
-Si una etapa no tiene URL de Ciclima, el bloque integrado y el botón externo permanecen ocultos.
