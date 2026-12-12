@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/png" href="img/logo/icono-192.png" />
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="UC Castellar" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>UC Castellar | Unió Ciclista Castellar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+<style>
+.route-elevation-card{margin:22px 0 24px;padding:0;border:0;background:transparent}.elevation-chart-wrap{display:none}.elevation-loading{display:none}
+
+
+/* Mapa emergente para llegar a la Sede Social */
+.map-modal-dialog{width:min(1000px,100%)}
+.map-modal-frame{width:100%;height:min(58vh,560px);min-height:280px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#fff}
+.map-modal-frame iframe{display:block;width:100%;height:100%;border:0}
+.map-modal-actions{margin-top:16px}
+@media(max-width:600px){.map-modal-frame{height:55vh;min-height:260px}.map-modal-actions .btn{width:100%;text-align:center}}
+
+/* Ventana emergente de Ciclima */
+
+
+/* Formulario de contacto con Comunicación */
+/* Ficha de contacto en ventana emergente */
+.contact-modal{position:fixed;inset:0;z-index:11000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,28px);background:rgba(3,8,12,.84);backdrop-filter:blur(5px)}
+.contact-modal.is-open{display:flex}
+.contact-modal-dialog{width:min(760px,100%);max-height:90vh;overflow-y:auto;padding:22px 24px;background:#101820;color:#f4f7f9;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.contact-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.contact-modal-head h3{margin:0}
+.contact-modal-close{flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.contact-modal .contact-form{margin-top:14px}
+.contact-modal .contact-form textarea{min-height:90px}
+body.contact-modal-open{overflow:hidden}
+@media(max-width:600px){.contact-modal{padding:8px;align-items:flex-start}.contact-modal-dialog{max-height:calc(100vh - 16px);padding:16px;border-radius:12px}.contact-modal .contact-form-grid{grid-template-columns:1fr}.contact-modal .contact-form-full{grid-column:auto}}
+
+.contact-form{margin-top:18px}.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact-form label{display:flex;flex-direction:column;gap:7px;color:inherit;font-weight:600;font-size:.92rem}.contact-form input,.contact-form select,.contact-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(0,0,0,.2);color:inherit;font:inherit}.contact-form select option{color:#111}.contact-form textarea{resize:vertical;min-height:120px}.contact-form-full{grid-column:1/-1}.contact-form-note{font-size:.84rem;opacity:.82;margin:14px 0}.contact-form button{cursor:pointer}@media(max-width:650px){.contact-form-grid{grid-template-columns:1fr}.contact-form-full{grid-column:auto}}
+
+
+  /* Botones y ventana emergente de Normas DGT */
+  .competicion-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .normas-dgt-modal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(3,8,12,.84);backdrop-filter:blur(5px)}
+  .normas-dgt-modal.is-open{display:flex}
+  .normas-dgt-dialog{width:min(980px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;background:#101820;color:#edf2f5;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+  .normas-dgt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:#17232d;border-bottom:1px solid rgba(255,255,255,.12)}
+  .normas-dgt-title{margin:0;color:#fff;font:700 1.2rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  .normas-dgt-close{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:#e34b32;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+  .normas-dgt-content{overflow-y:auto;padding:clamp(18px,3vw,32px);line-height:1.65}
+  .normas-dgt-content h2{margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #e34b32;color:#fff;font:800 clamp(1.35rem,3vw,1.9rem)/1.2 'Barlow Condensed',sans-serif}
+  .normas-dgt-content h3{margin:30px 0 12px;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.2);color:#f3a34b;font:700 1.35rem/1.25 'Barlow Condensed',sans-serif}
+  .normas-dgt-content h4{margin:22px 0 8px;color:#fff;font:700 1.12rem/1.3 'Barlow Condensed',sans-serif}
+  .normas-dgt-content p{margin:0 0 14px;color:#dce5eb}
+  .normas-dgt-content ul{margin:0 0 18px;padding-left:22px;color:#dce5eb}
+  .normas-dgt-content li{margin:0 0 9px;padding-left:3px}
+  .normas-dgt-content strong{color:#fff}
+  @media(max-width:600px){.normas-dgt-modal{padding:0}.normas-dgt-dialog{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.normas-dgt-head{padding:10px 12px}.normas-dgt-content{padding:18px 16px}}
+
+
+/* Ampliación de fotografías de la galería */
+.gallery-lightbox{position:fixed;inset:0;z-index:13000;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,30px);background:rgba(0,0,0,.92);backdrop-filter:blur(6px)}
+.gallery-lightbox.is-open{display:flex}
+.gallery-lightbox-dialog{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(1400px,100%);height:min(92vh,1000px);gap:12px}
+.gallery-lightbox-image{display:block;max-width:100%;max-height:calc(100% - 58px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 65px rgba(0,0,0,.65)}
+.gallery-lightbox-caption{margin:0;max-width:90%;color:#fff;text-align:center;font:600 1rem/1.35 'Inter',sans-serif}
+.gallery-lightbox-close{position:absolute;top:0;right:0;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#e34b32;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+#gallery-track .gallery-card img{cursor:zoom-in}
+@media(max-width:600px){.gallery-lightbox{padding:8px}.gallery-lightbox-dialog{height:94vh}.gallery-lightbox-image{max-height:calc(100% - 54px)}.gallery-lightbox-close{top:4px;right:4px;width:40px;height:40px}}
+
+
+
+/* Ciclima integrado directamente en la ficha de Próxima ruta */
+.route-embed{margin:22px 0 20px;border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;background:#101820}
+.route-embed[hidden]{display:none!important}
+.route-embed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#17232d;color:#fff;font-size:.92rem;font-weight:700}
+.route-embed-head a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.route-embed iframe{display:block;width:100%;height:520px;border:0;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){.route-embed{margin:18px 0}.route-embed iframe{height:430px}.route-embed-head{padding:9px 11px}}
+
+</style>
+
+<style id="uc-castellar-map-background">
+/* Fondo cartográfico de Valencia: discreto y fijo, sin interferir con el contenido */
+html { background: #0b0d10; }
+body {
+  position: relative;
+  isolation: isolate;
+  background: #0b0d10 !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(7, 10, 14, .48), rgba(7, 10, 14, .58)), url("img/fondo-valencia.webp");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .78;
+}
+@media (max-width: 700px) {
+  body::before { background-position: 48% center; background-attachment: scroll; }
+}
+</style>
+
+<style id="uc-social-header">
+/* Accesos discretos a redes sociales, visibles desde la apertura */
+.social-header{display:flex;align-items:center;gap:9px;margin-left:12px;flex:0 0 auto}
+.social-header a{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.22);border-radius:50%;color:#e8edf2;background:rgba(255,255,255,.06);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.social-header a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
+.social-header a:first-child svg{width:17px;height:17px;fill:#fff}
+.social-header a:nth-child(2) svg{width:18px;height:18px}
+.social-header a:nth-child(3) svg{width:19px;height:19px;fill:#fff}
+@media(max-width:700px){.social-header{margin-left:auto;margin-right:10px;gap:7px}.social-header a{width:30px;height:30px}}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="header-bg"></div>
+    <div class="container nav">
+      <a href="#proxima-ruta" class="brand">
+        <img src="img/logo/uccastellar_escudo.png" alt="Escudo UC Castellar" class="brand-logo" width="38" height="60" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span>UC Castellar</span>
+          <span class="brand-sub">Unió Ciclista Castellar</span>
+          <span class="brand-type">Ciclismo de carretera</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#salidas" class="nav-link">Salidas ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#salidas" data-open-tab="calendario">Calendario completo</a>
+              <a href="#salidas" data-open-tab="camp26">Campeonato 2026</a>
+              <a href="#fotos">Fotos y galería</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#competicion" class="nav-link">Competición ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#competicion" id="nav-clasificacion">Clasificación</a>
+              <a href="#reglamento-seccion" id="nav-reglamento">Reglamento</a>
+              <a href="#normas-peloton">Normas del pelotón</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#marchas" class="nav-link">Marchas ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#marchas">Calendario de marchas 2027</a>
+              <a href="pruebas.html" id="nav-pruebas">Pruebas</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#club" class="nav-link">El Club ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#club">Historia</a>
+              <a href="#club">Sede social</a>
+              <a href="#uniformes">Nuestros uniformes</a>
+              <a href="#contacto">Contacto</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item membership-nav-item">
+          <a href="#" class="nav-link membership-nav-link" id="nav-hazte-socio" aria-haspopup="true" aria-expanded="false">Únete al Club ▾</a>
+          <div class="dropdown">
+            <div class="dropdown-inner">
+              <a href="#" id="nav-alta-socio">Hazte socio</a>
+              <a href="#" id="nav-prueba-salida">Prueba una salida</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo día" title="Cambiar tema" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-label">Modo día</span>
+      </button>
+
+      <div class="social-header" aria-label="Redes sociales de UC Castellar">
+        <a href="https://www.facebook.com/groups/404707686252108/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UC Castellar" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.7V3.14C16.5 3.05 15.5 3 14.33 3c-2.45 0-4.13 1.5-4.13 4.25V9.6H7.42v3.2h2.78V21z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/uccastellar?bqrl=eXRzMmN2YjZzZWN1" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UC Castellar" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.25" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.strava.com/clubs/1440537" target="_blank" rel="noopener noreferrer" aria-label="Club UC Castellar en Strava" title="Strava">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3.2 7.1 16.8h4.1l3-5.8 3 5.8h4.1L14.2 3.2Zm-7.1 13.6L4.6 22h3.8l1.9-3.7H6.9Z"/></svg>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menuBtn" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PRÓXIMA RUTA A EFECTUAR -->
+    <section class="next-route-hero" id="proxima-ruta">
+      <div class="container">
+        <div class="next-route-card">
+          <div class="next-route-top">
+            <span class="pill">Próxima Ruta a Efectuar</span>
+            <span class="route-date-badge" id="nr-fecha">Consulta el calendario</span>
+          </div>
+
+          <h1 class="next-route-title" id="nr-titulo">Rutas de <span>Invierno</span> 2026-27</h1>
+          <p class="next-route-desc" id="nr-desc">Calendario oficial de etapas, todos los sábados de noviembre a febrero.</p>
+
+          <div class="route-specs">
+            <div class="spec-item"><span class="spec-label">Distancia y desnivel</span><span class="spec-value"><span id="nr-km">90 km</span> · <span id="nr-desnivel">—</span></span></div>
+            <div class="spec-item"><span class="spec-label">Salida</span><span class="spec-value" id="nr-salida">—</span></div>
+            <div class="spec-item"><span class="spec-label">Control de ida</span><span class="spec-value" id="nr-ci">—</span></div>
+            <div class="spec-item"><span class="spec-label">Control de vuelta</span><span class="spec-value" id="nr-cv">—</span></div>
+          </div>
+
+          <!-- Visor de Ciclima integrado: la URL se carga desde js/rutas-invierno.js -->
+          <div class="route-embed" id="route-embed" hidden>
+            <div class="route-embed-head">
+              <span>Previsión meteorológica y recorrido · Ciclima</span>
+              <a id="route-ciclima-external" href="#" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+            </div>
+            <iframe id="route-ciclima-frame" title="Previsión meteorológica y recorrido de la próxima ruta en Ciclima" loading="lazy" scrolling="yes" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+          <div class="btn-row">
+            <a href="#salidas" data-open-tab="calendario" class="btn btn-primary">Calendario completo</a>
+            <a href="docs/rutas-invierno-2026-27.pdf" class="btn" download>Descargar PDF</a>
+        <a href="#" class="btn" id="nr-gpx" download hidden>Descargar GPX</a>
+            <a href="#competicion" class="btn">Ver clasificación</a>
+            <a href="#" class="btn" id="btn-ciclima" target="_blank" rel="noopener noreferrer" hidden>Ver tiempo en Ciclima</a>
+          </div>
+          <p class="notice" id="aviso" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SALIDAS: INVIERNO 2026-27 Y CAMPEONATO 2026 -->
+    <section id="salidas">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Salidas Temporada 2026-27</h2>
+            <p class="sec-sub">Las tres salidas siguientes a la próxima ruta, de un vistazo, y el calendario completo (todos los sábados, de noviembre a febrero).</p>
+          </div>
+          <div class="tabs" style="margin-bottom:0;">
+            <button class="tab-btn active" data-tab="proximas">Próximas salidas</button>
+            <button class="tab-btn" data-tab="calendario">Calendario</button>
+            <button class="tab-btn" data-tab="camp26">Campeonato 2026</button>
+          </div>
+        </div>
+
+        <div class="tab-panel active" id="proximas"><!-- se genera desde js/rutas-invierno.js --></div>
+
+        <div class="tab-panel" id="calendario"><!-- se genera desde js/rutas-invierno.js --></div>
+
+        <div class="tab-panel" id="camp26">
+          <div id="campeonato-acceso" class="marchas-access-card">
+            <div>
+              <span class="tag race">Temporada 2026</span>
+              <h2 class="sec-title">Campeonato de Cicloturismo</h2>
+              <p class="sec-sub">Consulta las rutas y eventos del club en el calendario del Campeonato 2026.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-abrir-campeonato">Abrir calendario del campeonato <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div id="campeonato-calendario-panel" hidden>
+            <div class="championship-calendar">
+              <div class="championship-calendar-head">
+                <div>
+                  <span class="tag race">Campeonato 2026</span>
+                  <h3>Calendario del club</h3>
+                  <p>Rutas y eventos importados del calendario de UC Castellar. Selecciona un día para consultar sus detalles.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div class="calendar-source-note">Calendario sincronizado mediante archivo ICS</div>
+                  <button type="button" class="btn" id="btn-cerrar-campeonato">← Volver</button>
+                </div>
+              </div>
+              <div id="club-calendar" class="club-calendar" aria-live="polite">
+                <p class="sec-sub">Abre esta pestaña para cargar el calendario…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOS Y GALERÍA -->
+    <section id="fotos">
+      <div class="container">
+        <h2 class="sec-title">Fotos y Galería</h2>
+        <p class="sec-sub">Imágenes de nuestras salidas, puertos y almuerzos.</p>
+
+        <div class="gallery-controls" aria-label="Controles de la galería"><button class="gallery-arrow" type="button" id="gallery-prev" aria-label="Ver tres fotografías anteriores" disabled>‹</button><span class="gallery-page" id="gallery-page" aria-live="polite">1–3</span><button class="gallery-arrow" type="button" id="gallery-next" aria-label="Ver las siguientes tres fotografías">›</button></div><div class="gallery-viewport"><div class="gallery-grid" id="gallery-track">
+          <article class="gallery-card"><img src="img/galeria/forn-carrascosa-05-12-2026.jpeg" alt="Grupo de la UC Castellar en Forn de Carrascosa" loading="lazy"><div class="gallery-caption"><h3>FORN DE CARRASCOSA · 05/12/2026</h3><p></p></div></article>
+          <article class="gallery-card"><img src="img/galeria/comida-navidad-28-11-2026.jpeg" alt="Comida de Navidad de la UC Castellar" loading="lazy"><div class="gallery-caption"><h3>ESPECIAL COMIDA DE NAVIDAD · 28/11/2026</h3><p></p></div></article>
+          <article class="gallery-card"><img src="img/galeria/21-11-2026.jpeg" alt="Grupo de la UC Castellar en la salida del 21 de noviembre" loading="lazy"><div class="gallery-caption"><h3>SALIDA · 21/11/2026</h3><p></p></div></article>
+          <article class="gallery-card"><img src="img/galeria/carlet-14-11-2026.jpg" alt="Grupo de la UC Castellar en Carlet" loading="lazy"><div class="gallery-caption"><h3>CARLET · 14/11/2026</h3><p>Esto es rapidez y lo demás tonterías</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/pobla-vallbona-07-11-2026.jpg" alt="Grupo de la UC Castellar en Pobla de Vallbona" loading="lazy"><div class="gallery-caption"><h3>POBLA DE VALLBONA · 07/11/2026</h3><p>La amenaza de lluvia no pudo con nosotros</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/alberique-17-10-2026.jpg" alt="Grupo de la UC Castellar en Alberique" loading="lazy"><div class="gallery-caption"><h3>ALBERIQUE · 17/10/2026</h3><p>La amenaza de lluvia no pudo con nosotros</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/simat-vall-digna-10-10-2026.jpg" alt="Grupo de la UC Castellar en Simat de la Valldigna" loading="lazy"><div class="gallery-caption"><h3>SIMAT DE LA VALLDIGNA · 10/10/2026</h3><p>Ya se nota el fresquito</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/manuel-pobla-llarga-15-08-2026.jpg" alt="Salida de la UC Castellar en Pobla Llarga" loading="lazy"><div class="gallery-caption"><h3>MANUEL (POBLA LLARGA) · 15/08/2026</h3><p>Buena compañía, y el calor apretando</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/forn-carrascosa-08-08-2026.jpg" alt="Grupo ciclista en Forn de Carrascosa, Benicull" loading="lazy"><div class="gallery-caption"><h3>FORN DE CARRASCOSA (BENICULL) · 08/08/2026</h3><p>El calor aprieta a la grupeta</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/cheste-01-08-2026.jpg" alt="Grupo de la UC Castellar en Cheste" loading="lazy"><div class="gallery-caption"><h3>CHESTE · 01/08/2026</h3><p>Ya se sale a las 7:30</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/carlet-25-07-2026.jpg" alt="Grupo numeroso de la UC Castellar en Carlet" loading="lazy"><div class="gallery-caption"><h3>CARLET · 25/07/2026</h3><p>La grupeta cada día más grande. 27 ciclistas</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/pobla-llarga-18-07-2026.jpg" alt="Grupo de la UC Castellar en Pobla Llarga" loading="lazy"><div class="gallery-caption"><h3>POBLA LLARGA · 18/07/2026</h3><p></p></div></article>
+          <article class="gallery-card"><img src="img/galeria/barraca-aguas-vivas-11-07-2026.jpg" alt="Grupo de la UC Castellar en Barraca de Aguas Vivas" loading="lazy"><div class="gallery-caption"><h3>BARRACA DE AGUAS VIVAS · 11/07/2026</h3><p>Se nota que las salidas ya no son tan exigentes y largas</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/sumacarcer-04-07-2026.jpg" alt="Grupo de la UC Castellar en Sumacàrcer" loading="lazy"><div class="gallery-caption"><h3>SUMACÀRCER · 04/07/2026</h3><p>Los Campeones</p></div></article>
+          <article class="gallery-card"><img src="img/galeria/barx-20-junio.jpg" alt="Grupo de la UC Castellar en la salida hacia Barx" loading="lazy"><div class="gallery-caption"><h3>DÍA 20 · 07:00 · BARX · 140 KM</h3><p>Ida por Alzira, Barxeta y Pla de Corrals; vuelta por Simat y Cullera. Controles de ida en Alzira y vuelta en Cullera.</p></div></article>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 4. CLASIFICACIÓN, NORMAS Y REGLAMENTO -->
+    <section id="competicion">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Clasificación y Normas</h2>
+            <p class="sec-sub">Clasificación del Campeonato de Cicloturismo 2026 y normas de seguridad en ruta.</p>
+          </div>
+          <div class="competicion-actions">
+            <button type="button" class="btn btn-primary" id="btn-normas-dgt" aria-haspopup="dialog" aria-controls="normas-dgt-modal">Normas DGT</button>
+            <button type="button" class="btn btn-primary" id="btn-toggle-reglamento">Ver Reglamento</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="table-wrap" id="clasificacion"><!-- se genera desde js/clasificacion.js --></div>
+
+          <div class="box" id="normas-peloton">
+            <div>
+              <h3>Normas de pelotón y seguridad</h3>
+              <p style="margin-bottom: 12px;">La competitividad empieza por el orden sobre el asfalto y el respeto a las normas de circulación.</p>
+              <ul class="checklist">
+                <li>Respeto de la hora de concentración.</li>
+                <li>Señalización clara de baches, frenadas y cambios de carril.</li>
+                <li>Respeto estricto al código vial y circulación ordenada en fila o relevos.</li>
+                <li>Reagrupamientos pactados al coronar o completar tramos libres.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUADRO DESPLEGABLE PARA EL REGLAMENTO DESDE js/reglamento.js -->
+        <div class="box" id="reglamento-seccion" hidden style="display: none; margin-top: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap;">
+            <h3 id="reglamento-titulo" style="margin: 0;">Reglamento Cicloturista UC Castellar</h3>
+            <button type="button" class="btn" id="btn-cerrar-reglamento">Cerrar ✕</button>
+          </div>
+          <div id="reglamento-contenido"><!-- se carga desde js/reglamento.js --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MARCHAS -->
+    <section id="marchas">
+      <div class="container">
+        <div id="marchas-acceso" class="marchas-access-card">
+          <div>
+            <span class="tag race">Temporada 2027</span>
+            <h2 class="sec-title">Marchas Cicloturistas</h2>
+            <p class="sec-sub">Consulta el calendario de marchas de carretera de la Comunidad Valenciana y del resto de España, con fechas, localidades y distancias.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-abrir-marchas">Abrir calendario de marchas <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div id="marchas-calendario-panel" hidden>
+          <div class="marchas-panel-heading">
+            <div>
+              <h2 class="sec-title">Calendario de Marchas 2027</h2>
+              <p class="sec-sub">Pruebas ordenadas por meses. Selecciona la marcha que te interese para consultar su información.</p>
+            </div>
+            <button type="button" class="btn" id="btn-cerrar-marchas">← Volver</button>
+          </div>
+        <div class="grid-2">
+          <div class="box">
+            <div>
+              <span class="tag">Comunidad Valenciana · 2027</span>
+              <h3>Marchas de carretera</h3>
+              <p style="margin-bottom:12px;">Calendario 2027 de marchas cicloturistas de carretera. Las fechas pendientes se actualizarán cuando las confirme la organización.</p>
+              <div class="marchas-scroll-2027" aria-label="Calendario de marchas de carretera de la Comunidad Valenciana 2027">
+                <div class="marcha-mes-2027">
+                  <h4>Marzo</h4>
+                  <ul>
+                    <li><strong>14 mar</strong><span>The Millars UCI Gran Fondo</span><small>Castelló de la Plana · 157 km · 2.200 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Abril</h4>
+                  <ul>
+                    <li><strong>11 abr</strong><span>Gran Fondo Alé Cycling</span><small>Gandia · 132 km</small></li>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo Ciclista La Serranía</span><small>Villar del Arzobispo</small></li>
+                    <li><strong>17 abr</strong><span>La Legendaria Gran Fondo</span><small>Ontinyent · 180,6 / 123,6 km · 2.632 m+</small></li>
+                    <li><strong>24 abr</strong><span>Mediterranean Epic Gran Fondo</span><small>Oropesa del Mar · 196 / 160 / 110 km</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Mayo</h4>
+                  <ul>
+                    <li><strong>8 may</strong><span>Gran Fondo Internacional València</span><small>València · 177 / 148 / 100 km · 2.033 m+</small></li>
+                    <li><strong>15 may</strong><span>Desafío 10 Picos Sierra de Espadán</span><small>Onda · 134,7 / 65,5 km · 3.609 m+</small></li>
+                    <li><strong>29 may</strong><span>Aitana Tour</span><small>Callosa d'en Sarrià · 165 / 100 km · 3.350 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Junio</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo Teika-Alé</span><small>Simat de la Valldigna · 131 km</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Septiembre</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>XXII Marcha Cicloturista Comunitat Valenciana</span><small>València · 80 km</small></li>
+                    <li><strong>18 sep</strong><span>Gran Fondo Alberto Contador</span><small>Oliva · 147 km · 2.534 m+</small></li>
+                  </ul>
+                </div>
+                <div class="marcha-mes-2027">
+                  <h4>Octubre</h4>
+                  <ul>
+                    <li><strong>Fecha por confirmar</strong><span>Gran Fondo La Nucía</span><small>La Nucía · 132 / 71 km · 2.275 m+</small></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="marcha-fuente-2027"><a href="https://jcbike.es/marchas/comunidad-valenciana?modalidad=carretera" target="_blank" rel="noopener">Consultar calendario actualizado en JCBIKE ↗</a></p>
+            </div>
+          </div>
+          <div class="box">
+            <div>
+              <span class="tag race">Nacionales · 2027</span>
+              <h3>Marchas fuera de la Comunidad Valenciana</h3>
+              <p style="margin-bottom:12px;">Calendario de carretera 2027. Se han excluido las pruebas celebradas en la Comunidad Valenciana para evitar duplicidades con el listado de la izquierda. Las fechas pendientes aparecen como provisionales.</p>
+              <div class="marchas-scroll-2027" aria-label="Calendario nacional de marchas de carretera 2027">
+                <div class="marcha-mes-2027"><h4>Febrero</h4><ul>
+                  <li><strong>13 feb</strong><span>Gran Fondo Jaén Paraíso Interior</span><small>Úbeda (Jaén) · 111 km · 1.590 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Marzo</h4><ul>
+                  <li><strong>14 mar</strong><span>Bilbao-Bilbao</span><small>Bilbao (Bizkaia) · 125 / 115 / 85 km</small></li>
+                  <li><strong>20 mar</strong><span>Gran Fondo Lloret Costa Brava</span><small>Lloret de Mar (Girona) · 160 / 90 km · 2.700 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Abril</h4><ul>
+                  <li><strong>4 abr</strong><span>CharRoad</span><small>Vecinos (Salamanca) · 120 km · 1.600 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Castro-Castro</span><small>Castro Urdiales (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Desafío La Titánica</span><small>Mogán (Las Palmas)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Donostia-Baiona-Donostia</span><small>Donostia (Gipuzkoa) · 122 / 82 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ebro Gold Ride</span><small>Miranda de Ebro (Burgos) · 160 / 90 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Itzulia Basque Challenge</span><small>Bergara (Gipuzkoa) · 133,8 / 70,2 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Olano</span><small>Tolosa (Gipuzkoa) · 133 / 90 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ourense Strade Termal</span><small>Lobios (Ourense) · 110 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta Ciclodeportiva Costa de Almería</span><small>Almería</small></li>
+                  <li><strong>17 abr</strong><span>Gran Fondo Calella</span><small>Calella (Barcelona) · 140 / 102 / 82 km · 2.700 m+</small></li>
+                  <li><strong>24 abr</strong><span>Mallorca 312</span><small>Platja de Muro (Illes Balears) · 312 / 225 / 167 km</small></li>
+                  <li><strong>24 abr</strong><span>La Rompepiernas</span><small>Sos del Rey Católico (Zaragoza) · 190 / 141 / 96 / 47 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Mayo</h4><ul>
+                  <li><strong>8 may</strong><span>La Cantabrona</span><small>Polanco (Cantabria) · 170 / 110 km</small></li>
+                  <li><strong>8 may</strong><span>La Peluso</span><small>Irurtzun (Navarra) · 155 / 110 / 90 km</small></li>
+                  <li><strong>15 may</strong><span>Sierra Nevada Límite Gran Fondo</span><small>Cenes de la Vega (Granada) · 119 km · 3.300 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista La Cubilla</span><small>Pola de Lena (Asturias) · 101 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Álvaro Pino</span><small>Ponteareas (Pontevedra) · 129 / 123 / 75 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Haimar Zubeldia Klasikoa</span><small>Zarautz (Gipuzkoa) · 160 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Magia del Grial</span><small>Huesca · 185 / 118 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Remences</span><small>Sant Esteve d'en Bas (Girona) · 175 / 100 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Madrid 7 Picos</span><small>Buitrago del Lozoya (Madrid) · 145 / 73 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Sierras de Moratalla</span><small>Moratalla (Murcia) · 166 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Coín – Caminito del Rey</span><small>Coín (Málaga) · 121 km</small></li>
+                  <li><strong>15 may</strong><span>Montsec-Montsec</span><small>Balaguer (Lleida) · 190 / 140 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Nor3xtrem</span><small>Hervás (Cáceres) · 143 / 115 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta al Teide</span><small>Puerto de la Cruz (Tenerife) · 182 / 86 / 64 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vuelta Íñigo Cuesta</span><small>Espinosa de los Monteros (Burgos) · 137 / 133,7 km</small></li>
+                  <li><strong>16 may</strong><span>Mussara Salou</span><small>Salou (Tarragona) · 183 / 106 km · 3.000 m+</small></li>
+                  <li><strong>16 may</strong><span>Subida al Veleta</span><small>Granada · 38 km · 2.200 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Junio</h4><ul>
+                  <li><strong>5 jun</strong><span>Desafío Lagos de Covadonga</span><small>Cangas de Onís (Asturias) · 111 / 99 km</small></li>
+                  <li><strong>5 jun</strong><span>La Indomable</span><small>Berja (Almería) · 170 / 147 km · 4.000 m+</small></li>
+                  <li><strong>5 jun</strong><span>La Isolé</span><small>Borau (Huesca) · 170 / 140 / 60 km · 4.000 m+</small></li>
+                  <li><strong>12 jun</strong><span>Gran Fondo Pirineus</span><small>Camprodon (Girona) · 144 / 122 / 78 km · 3.600 m+</small></li>
+                  <li><strong>12 jun</strong><span>Irati Xtrem</span><small>Ochagavía (Navarra) · 128 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>4 Cims</span><small>Bagà (Barcelona) · 170 km · 3.700 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista Pedro Herrero</span><small>Moralzarzal (Madrid)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Rioja y Pedal</span><small>Cenicero (La Rioja)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo BIBE Transbizkaia</span><small>Durango (Bizkaia) · 179 / 122 / 75,6 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Sierra de Albacete</span><small>Riópar (Albacete) · 165 / 119 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Vaqueira Cicloturista</span><small>Luarca (Asturias) · 118 / 101 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marcha Sierra Norte</span><small>Buitrago del Lozoya (Madrid) · 143 / 85 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marxa 3 Nacions</span><small>Puigcerdà (Girona) · 140 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Reto Oiz Erronka</span><small>Gernika (Bizkaia) · 164 / 128 / 72 km</small></li>
+                  <li><strong>19 jun</strong><span>Quebrantahuesos</span><small>Sabiñánigo (Huesca) · 200 km · 3.500 m+</small></li>
+                  <li><strong>19 jun</strong><span>Treparriscos</span><small>Sabiñánigo (Huesca) · 85 km</small></li>
+                  <li><strong>27 jun</strong><span>La Perico</span><small>Segovia · 164 / 119 km · 3.200 m+</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Julio</h4><ul>
+                  <li><strong>3 jul</strong><span>Alpinum Cerdanya</span><small>Alp (Girona) · 185 / 145 / 89 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Asturias Challenge Somiedo</span><small>Somiedo (Asturias) · 120 / 93 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista La Rioja</span><small>Logroño (La Rioja)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Transcantábrica</span><small>Reinosa (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Marcha Ciclo Ruta Lagunas de Neila</span><small>Quintanar de la Sierra (Burgos) · 141 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Vielha Cycling Tour</span><small>Vielha (Lleida) · 151 / 70 km</small></li>
+                  <li><strong>18 jul</strong><span>La Nico</span><small>Sotosalbos (Segovia) · 132 km · 2.325 m+</small></li>
+                  <li><strong>24 jul</strong><span>La Indurain</span><small>Villava (Navarra) · 180 / 100 / 65 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Agosto</h4><ul>
+                  <li><strong>Fecha por confirmar</strong><span>Ancares Cycling Marathon</span><small>O Cebreiro (Lugo) · 125,1 / 86,1 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Septiembre</h4><ul>
+                  <li><strong>4 sep</strong><span>Gran Fondo Larra-Larrau</span><small>Isaba (Navarra) · 146 / 100 / 60 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>CicloBrava</span><small>Girona · 150 / 105 / 70 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Cicloturista El Gamoniteiru</span><small>Bárzana (Asturias) · 106 / 30 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Alpujarra Magna</span><small>Lanjarón (Granada) · 133 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Las 4 Cimas</span><small>Gérgal (Almería) · 115 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Lebaniega Jubilar Bike</span><small>Potes (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Óscar Freire</span><small>Torrelavega (Cantabria)</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Tea Gran Fondo</span><small>San Andrés y Sauces (La Palma) · 122 / 107 / 69 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Ribeira Sacra Cycling Road</span><small>Luintra (Ourense) · 110 / 90 km · 2.400 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Subida al Angliru</span><small>La Vega de Riosa (Asturias)</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Octubre</h4><ul>
+                  <li><strong>2 oct</strong><span>Gran Fondo Costa del Sol</span><small>Estepona (Málaga) · 130 km</small></li>
+                  <li><strong>2 oct</strong><span>Marcha Cicloturista Hermanos Herrada</span><small>Cuenca · 120 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Ézaro</span><small>Dumbría (A Coruña) · 150 / 80 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Volta Cicloturista Internacional a Menorca</span><small>Maó (Illes Balears) · 178,4 km</small></li>
+                </ul></div>
+                <div class="marcha-mes-2027"><h4>Noviembre</h4><ul>
+                  <li><strong>Fecha por confirmar</strong><span>Clásica Rincón de la Victoria «Lleno de Vida»</span><small>Rincón de la Victoria (Málaga) · 74 km</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>Gran Fondo Pico de las Nieves</span><small>Arucas (Las Palmas) · 125 / 59 km · 3.324 m+</small></li>
+                  <li><strong>Fecha por confirmar</strong><span>La Boquerona</span><small>Frigiliana (Málaga)</small></li>
+                </ul></div>
+              </div>
+              <p class="marcha-fuente-2027"><a href="https://jcbike.es/marchas?modalidad=carretera" target="_blank" rel="noopener">Consultar calendario nacional actualizado en JCBIKE ↗</a></p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. EL CLUB: JUNTA DIRECTIVA, HISTORIA, SEDE SOCIAL Y CONTACTO -->
+    <section id="club">
+      <div class="container">
+        <h2 class="sec-title">El Club</h2>
+        <p class="sec-sub">Conoce la historia de la Unió Ciclista Castellar, las personas que forman su Junta Directiva y dónde encontrarnos.</p>
+
+        <div class="grid-2">
+          <div class="box" style="height: 320px; overflow-y: auto;">
+            <div>
+              <h3>Composición de la Junta Directiva</h3>
+              <ul class="checklist">
+                <li><strong>Presidente:</strong> José Arce Ortega</li>
+                <li><strong>Vicepresidente:</strong> Alfredo Fernandez Sanchez</li>
+                <li><strong>Secretario:</strong> José Ramón Ortiz Sanchez</li>
+                <li><strong>Vocal:</strong> Antonio Cuenca Gisbert</li>
+                <li><strong>Vocal:</strong> Manuel Rodrigo Tamarit</li>
+                <li><strong>Vocal:</strong> José Alabarta Micó</li>
+                <li><strong>Vocal:</strong> José Romero Alegre</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="box" style="height: 320px; overflow-y: auto;">
+            <div>
+              <h3>Nuestra historia</h3>
+              <p>Desde hace muchos años siempre ha habido una gran afición al ciclismo en Castellar.</p>
+
+              <p>Allá por los años 1930, según testimonio oral, se disputó la primera carrera ciclista en Castellar. Fue organizada por un señor llamado José María "El Francés", que tenía un taller de bicicletas, en la plaza, junto a la desaparecida tienda de comestibles de "conejos". El recorrido era: desde la puerta de la iglesia dándole la vuelta a un gran eucaliptus que allí había hasta lo que hoy es la plaza de San Agustin, en el Oliveral, varias vueltas a ese circuito.</p>
+
+              <p>Ya en el año 1936 corrió la segunda vuelta a España, un corredor que vivía en esta localidad llamado Miguel Valero "el Churret". Con un total de 4.349 Km. y con etapas de más de 300Km, tuvo una actuación destacada en algunas etapas y terminó en la general en el puesto nº23; también fue muy brillante su participación en una Madrid-Lisboa en la que se clasificó en 5º lugar, disputando con los mejores corredores de aquel momento. Lamentablemente este corredor, que prometía mucho, falleció en un accidente de circulación mientras entrenaba.</p>
+
+              <p>En la década de los 40, sí que recuerdo haber presenciado carreras en Castellar, por lo que deduzco que ya había una peña ciclista que las organizaba, aunque no tengo constancia del nombre de su presidente.</p>
+
+              <p>El recorrido era el siguiente: Castellar, El Oliveral, El Tremolar, Puente de Tablas, Carrera de Encorts, C/ Zapadores, C/ Planas, Carrera de San Luis, Vistalegre, La Fonteta, El Molinet, Castellar, la meta estaba instalada frente al bar Deportivo que estaba en la C/ Principal y se daban varias vueltas a este circuito.</p>
+
+              <p>En esos años el que destacaba era también un corredor de esta población, llamado Ricardo Ferrandis "el Moro". Ganó muchas carreras de un día, casi siempre destacado ya que no era sprinter y le recuerdo actuaciones muy brillantes en el Paseo de la Alameda de Valencia, durante la Feria de Julio, sobre todo en carreras trasmoto. El año 1948 participó en la vuelta a España, que no pudo terminar a consecuencias de una caída que le apartó de la misma. En ese mismo año ganó la Vuelta a la Comunidad Valenciana, entonces llamada Vuelta a Levante, pero se la quitaron en los despachos y figura en los anuarios como segundo clasificado; se la adjudicaron a Emilio Rodríguez que también sería ese mismo año el vencedor de la vuelta a España y el año anterior había sido segundo. Durante los años 50. El que destacaba era Vicente Aznar, que también llegó a profesional con el equipo Ferris de Canals. Tuvo mucha peleas con Angelino Soler, de Alcácer, que el año 1961 sería vencedor de la Vuelta a España.</p>
+
+              <p>También han llegado a profesionales, Ramón Vila, Francisco Giner, Vicente Ridaura y Francisco Antequera todos ellos socios de esta Peña.</p>
+
+              <p>Los datos escritos más antiguos que tenemos es una lista de la Directiva del año 1971 en la que figura como presidente Ramón Vila Alabau y a partir de entonces han sido presidentes: Juan Pardo, Antonio Alabau, José Puchades, Vicente Vila, Ramón Vila Tamarit, Francisco Cuallado y José Arce Ortega que es el presidente actual.</p>
+
+              <p>En el año 1.983, se disputó el primer campeonato de Cicloturismo, aunque anteriormente ya se realizaban excursiones, todos los fines de semana, pero sin un calendario fijo. Este campeonato se sigue disputando en nuestros días.</p>
+
+              <p>Han sido campeones, e incluso han repetido más de una alguno de ellos Antonio Montoro, José Modesto, Francisco Cuallado, Ramón Tomás, Manuel González, Rafael Orient, Vicente Burguet, Francisco Pardo, Salvador Rodrigo y José Manuel Ruíz Ortega.</p>
+
+              <p>A lo largo de la historia muchos han sido los campeones del campeonato cicloturista, que yo recuerde en 2023 Tomas Garcia. 2024 Salvador Tomas. 2025 hubo un empate a puntos y Km entre Rafael Partido y Tomas Garcia......serán muchos más pero no tengo los datos, cuando los tenga los iré poniendo.</p>
+            </div>
+          </div>
+
+          <div class="box" id="contacto">
+            <div>
+              <h3>Sede Social y Contacto</h3>
+              <p style="margin-bottom: 14px;">
+                <strong>Sede Social:</strong> El local está situado en la parte trasera del edificio del Ayuntamiento de Castellar-L’Oliveral.<br>
+                <strong>Dirección:</strong> Carrer de Leonor Perales Poetessa, 6, Pobles del Sud, 46026 València, Valencia.
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-como-llegar" aria-haspopup="dialog" aria-controls="modal-como-llegar">Cómo llegar</button>
+                <a href="https://sites.google.com/view/uccastellar/inicio" target="_blank" rel="noopener" class="btn">Web anterior</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-modal" id="modal-como-llegar" aria-hidden="true">
+            <div class="contact-modal-dialog map-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-como-llegar" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-como-llegar">Cómo llegar a la Sede Social</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-como-llegar" aria-label="Cerrar ventana">&times;</button>
+              </div>
+              <p>Ayuntamiento de Castellar-L’Oliveral. Nuestra sede social está situada en la parte trasera del edificio.</p>
+              <div class="map-modal-frame">
+                <iframe title="Mapa del Ayuntamiento de Castellar-L’Oliveral" src="https://www.google.com/maps?q=Ajuntament%20de%20Castellar-L%27Oliveral%2C%20Carrer%20de%20Leonor%20Perales%20Poetessa%2C%206%2C%2046026%20Val%C3%A8ncia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+              <div class="btn-row map-modal-actions">
+                <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ajuntament%20de%20Castellar-L%27Oliveral%2C%20Carrer%20de%20Leonor%20Perales%20Poetessa%2C%206%2C%2046026%20Val%C3%A8ncia" target="_blank" rel="noopener noreferrer">Iniciar navegación en Google Maps</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="box" id="contacto-comunicacion">
+            <div>
+              <h3>Contacto con Comunicación</h3>
+              <p>¿Tienes alguna consulta o sugerencia? Puedes enviarnos tus datos mediante nuestra ficha de contacto. <strong>El correo electrónico es la vía preferente.</strong></p>
+              <button type="button" class="btn btn-primary" id="abrir-formulario-contacto">Abrir ficha de contacto</button>
+              <p style="margin-top: 18px;">
+                <strong>Teléfono de la persona responsable de la página web:</strong> <a href="tel:+34657981556">+34 657 981 556</a>.<br>
+                Este teléfono corresponde a la persona que lleva la web. Para cualquier consulta, es preferible contactar a través del correo electrónico.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulario emergente para nuevas altas de socios -->
+          <div class="contact-modal membership-modal" id="modal-alta-socio" aria-hidden="true">
+            <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-alta-socio" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-alta-socio">Solicitud para hacerse socio</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-alta-socio" aria-label="Cerrar ventana">&times;</button>
+              </div>
+              <p>Rellena tus datos y nos pondremos en contacto contigo para continuar con el alta en la Unió Ciclista Castellar.</p>
+              <form id="form-alta-socio" class="contact-form">
+                <input type="hidden" name="access_key" value="b6bdd4ef-6733-45e4-8f1c-86d838787a22">
+                <input type="hidden" name="subject" value="Nueva solicitud para hacerse socio - UC Castellar">
+                <input type="hidden" name="from_name" value="Web UC Castellar - Altas de socios">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+                <div class="contact-form-grid">
+                  <label>Nombre *<input type="text" name="nombre" autocomplete="given-name" required maxlength="80" placeholder="Tu nombre"></label>
+                  <label>Apellidos *<input type="text" name="apellidos" autocomplete="family-name" required maxlength="120" placeholder="Tus apellidos"></label>
+                  <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="tunombre@ejemplo.com"></label>
+                  <label>Teléfono *<input type="tel" name="telefono" autocomplete="tel" required maxlength="30" placeholder="Tu teléfono"></label>
+                  <label>Edad *<input type="number" name="edad" inputmode="numeric" min="1" max="120" required placeholder="Edad"></label>
+                  <label>Sexo
+                    <select name="sexo">
+                      <option value="" selected>Prefiero no indicarlo</option>
+                      <option value="Mujer">Mujer</option>
+                      <option value="Hombre">Hombre</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                  </label>
+</div>
+                <p class="contact-form-note">Los campos marcados con * son obligatorios. Consulta cómo trataremos tus datos en nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Si eres menor de edad, necesitaremos la autorización de tu madre, padre o tutor legal.</p>
+                <label class="membership-consent"><input type="checkbox" name="consentimiento" value="Consiento el tratamiento de mis datos para gestionar la solicitud de alta" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y consiento el tratamiento de mis datos para gestionar esta solicitud y contactar conmigo. *</label>
+                <button type="submit" class="btn btn-primary" id="btn-enviar-alta-socio">Enviar solicitud</button>
+                <p id="resultado-alta-socio" class="contact-form-note" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="contact-modal" id="modal-contacto" aria-hidden="true">
+            <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-contacto" tabindex="-1">
+              <div class="contact-modal-head">
+                <h3 id="titulo-modal-contacto">Ficha de contacto</h3>
+                <button type="button" class="contact-modal-close" id="cerrar-formulario-contacto" aria-label="Cerrar ventana">&times;</button>
+              </div>
+              <p>Rellena esta ficha para que podamos identificar tu consulta y responderte correctamente. <strong>El correo electrónico es la vía de contacto preferente.</strong></p>
+              <form id="form-contacto-comunicacion" class="contact-form">
+                <input type="hidden" name="access_key" value="b6bdd4ef-6733-45e4-8f1c-86d838787a22">
+                <input type="hidden" name="subject" value="Nueva consulta desde la web de UC Castellar">
+                <input type="hidden" name="from_name" value="Web UC Castellar - Contacto">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+                <div class="contact-form-grid">
+                  <label>Nombre y apellidos *<input type="text" name="nombre" autocomplete="name" required maxlength="100" placeholder="Tu nombre"></label>
+                  <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="tunombre@ejemplo.com"></label>
+                  <label>Teléfono de contacto<input type="tel" name="telefono" autocomplete="tel" maxlength="30" placeholder="Tu teléfono (opcional)"></label>
+                  <label>¿Cómo prefieres que te respondamos? *<select name="respuesta" required><option value="" selected disabled>Selecciona una opción</option><option>Preferentemente por correo electrónico</option><option>Por teléfono</option><option>Me es indiferente</option></select></label>
+                  <label class="contact-form-full">Motivo de la consulta *<select name="motivo" required><option value="" selected disabled>Selecciona el motivo</option><option>Consulta sobre la página web</option><option>Información del club</option><option>Comunicar un error o incidencia</option><option>Fotos, noticias o comunicación</option><option>Sugerencia</option><option>Otro motivo</option></select></label>
+                  <label class="contact-form-full">Mensaje *<textarea name="mensaje" rows="4" required maxlength="3000" placeholder="Escribe aquí tu consulta..."></textarea></label>
+                </div>
+                <p class="contact-form-note">Los campos marcados con * son obligatorios. Al enviar la ficha, tus datos se utilizarán para responder a tu consulta. Consulta nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
+                <label class="membership-consent"><input type="checkbox" name="consentimiento" value="He leído la política de privacidad y consiento el tratamiento de mis datos para responder a esta consulta" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y consiento el tratamiento de mis datos para responder a esta consulta. *</label>
+                <button type="submit" class="btn btn-primary" id="btn-enviar-contacto">Enviar consulta</button>
+                <p id="resultado-contacto" class="contact-form-note" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- Nuestros uniformes -->
+        <section id="uniformes" class="uniformes-section" aria-labelledby="uniformes-title">
+          <div class="uniformes-heading">
+            <h2 class="sec-title" id="uniformes-title">Nuestros uniformes</h2>
+            <p class="sec-sub">Conoce la equipación de la Unió Ciclista Castellar.</p>
+          </div>
+          <div class="uniformes-grid">
+            <article class="uniforme-card">
+              <div class="uniforme-video-wrap">
+                <video controls playsinline preload="metadata" aria-label="Vídeo de la equipación de UC Castellar, vídeo 1">
+                  <source src="videos/uniforme-1.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este vídeo.
+                </video>
+              </div>
+              <h3>Equipación UC Castellar</h3>
+            </article>
+            <article class="uniforme-card">
+              <div class="uniforme-video-wrap">
+                <video controls playsinline preload="metadata" aria-label="Vídeo de la equipación de UC Castellar, vídeo 2">
+                  <source src="videos/uniforme-2.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este vídeo.
+                </video>
+              </div>
+              <h3>La equipación en detalle</h3>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Visor emergente para ampliar las fotografías de la galería -->
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" aria-hidden="true">
+    <div class="gallery-lightbox-dialog">
+      <button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Cerrar fotografía">&times;</button>
+      <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="">
+      <p class="gallery-lightbox-caption" id="gallery-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-collaborators">
+        <h2>Colaboran con UC Castellar</h2>
+        <div class="footer-collaborators-grid" aria-label="Entidades colaboradoras">
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/alcaldia-castellar-oliveral.jpg" alt="Alcaldía de Castellar-L’Oliveral" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/cooperativa-electrica-castellar.jpg" alt="Cooperativa Eléctrica de Castellar, S.C.V." loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/consum.webp" alt="Consum, juntos es cooperativa" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/jamones-peiro.jpg" alt="Jamones Peiró" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/granja-rinya.jpg" alt="Granja RinYa" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/vedat-mediterraneo.jpg" alt="Vedat Mediterráneo" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/transbonafont.jpg" alt="Transbonafont, S.L. e Ivan-Trans 2002, S.L." loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/velarte.jpg" alt="Panadería Mediterránea Velarte" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/bar-scotty.jpg" alt="Bar Scotty" loading="lazy">
+          </div>
+          <div class="footer-collaborator">
+            <img src="img/patrocinadores/hostal-el-canario.jpg" alt="Hostal Restaurante El Canario" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        © <span id="yr"></span> UC Castellar · Unió Ciclista Castellar · <a href="privacidad.html">Política de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/rutas-invierno.js"></script>
+  <script src="js/clasificacion.js"></script>
+  <script src="js/reglamento.js"></script>
+  <script src="js/marchas-calendario.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/campeonato-calendario-data.js"></script>
+  <script src="js/campeonato-calendario.js"></script>
+  <script>
+    (function () {
+      const seccionReglamento = document.getElementById('reglamento-seccion');
+      const tituloReglamento = document.getElementById('reglamento-titulo');
+      const contenidoReglamento = document.getElementById('reglamento-contenido');
+      const navReglamento = document.getElementById('nav-reglamento');
+      const btnToggle = document.getElementById('btn-toggle-reglamento');
+      const btnCerrar = document.getElementById('btn-cerrar-reglamento');
+      const seccionCompeticion = document.getElementById('competicion');
+      let cargado = false;
+
+      function cargarYAbrirReglamento(e) {
+        if (e) e.preventDefault();
+        if (!seccionReglamento) return;
+
+        seccionReglamento.style.display = '';
+        seccionReglamento.hidden = false;
+
+        if (!cargado) {
+          if (typeof REGLAMENTO_DATA !== 'undefined') {
+            if (REGLAMENTO_DATA.titulo) {
+              tituloReglamento.textContent = REGLAMENTO_DATA.titulo;
+            }
+            const lista = REGLAMENTO_DATA.articulos
+              .map(art => `<li><strong>${art.numero}.</strong> ${art.texto}</li>`)
+              .join('');
+            contenidoReglamento.innerHTML = `<ul class="checklist">${lista}</ul>`;
+            cargado = true;
+          } else {
+            contenidoReglamento.innerHTML = '<p>No se encontró el archivo js/reglamento.js.</p>';
+          }
+        }
+
+        seccionReglamento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function cerrarReglamento() {
+        if (!seccionReglamento) return;
+        seccionReglamento.hidden = true;
+        seccionReglamento.style.display = 'none';
+        if (seccionCompeticion) {
+          seccionCompeticion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      if (navReglamento) navReglamento.addEventListener('click', cargarYAbrirReglamento);
+      if (btnToggle) btnToggle.addEventListener('click', cargarYAbrirReglamento);
+      if (btnCerrar) btnCerrar.addEventListener('click', cerrarReglamento);
+    })();
+
+
+    // Galería: navegación por grupos de tres fotografías.
+    (() => {
+      const track = document.getElementById('gallery-track');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      const page = document.getElementById('gallery-page');
+      if (!track || !prev || !next || !page) return;
+
+      const cards = Array.from(track.querySelectorAll('.gallery-card'));
+      const perPage = 3;
+      let current = 0;
+      const totalPages = Math.ceil(cards.length / perPage);
+
+      function renderGalleryPage() {
+        const first = current * perPage;
+        const card = cards[0];
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+        const step = card ? card.getBoundingClientRect().width + gap : 0;
+        track.style.transform = `translateX(${-first * step}px)`;
+        prev.disabled = current === 0;
+        next.disabled = current >= totalPages - 1;
+        const start = first + 1;
+        const end = Math.min(first + perPage, cards.length);
+        page.textContent = `${start}–${end} de ${cards.length}`;
+      }
+
+      prev.addEventListener('click', () => {
+        if (current > 0) { current--; renderGalleryPage(); }
+      });
+      next.addEventListener('click', () => {
+        if (current < totalPages - 1) { current++; renderGalleryPage(); }
+      });
+      window.addEventListener('resize', renderGalleryPage);
+      renderGalleryPage();
+    })();
+
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((error) => {
+          console.error('No se pudo registrar el service worker:', error);
+        });
+      });
+    }
+  </script>
+  
+
+  <script>
+    // Acceso sencillo al apartado privado de Pruebas.
+    (() => {
+      const enlace = document.getElementById('nav-pruebas');
+      if (!enlace) return;
+      enlace.addEventListener('click', (event) => {
+        event.preventDefault();
+        const clave = window.prompt('Introduce la contraseña para acceder a Pruebas:');
+        if (clave === null) return;
+        if (clave === '12345') {
+          window.location.href = 'pruebas.html';
+        } else {
+          window.alert('Contraseña incorrecta. No se ha podido abrir el apartado.');
+        }
+      });
+    })();
+  </script>
+\n
+
+  <script>
+    // Apertura y cierre de la ficha emergente de contacto.
+    (function () {
+      const modal = document.getElementById('modal-contacto');
+      const abrir = document.getElementById('abrir-formulario-contacto');
+      const cerrar = document.getElementById('cerrar-formulario-contacto');
+      const dialogo = modal && modal.querySelector('.contact-modal-dialog');
+      if (!modal || !abrir || !cerrar || !dialogo) return;
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        if (modal.dataset.volverCabecera === 'true') {
+          delete modal.dataset.volverCabecera;
+          const cabecera = document.querySelector('header');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (cabecera) {
+            cabecera.setAttribute('tabindex', '-1');
+            cabecera.focus({ preventScroll: true });
+          }
+        } else {
+          abrir.focus();
+        }
+      }
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
+  <script>
+    // Accesos del desplegable "Hazte socio".
+    (() => {
+      const navAlta = document.getElementById('nav-alta-socio');
+      const navPrueba = document.getElementById('nav-prueba-salida');
+      const modalAlta = document.getElementById('modal-alta-socio');
+      const cerrarAlta = document.getElementById('cerrar-alta-socio');
+      const abrirContacto = document.getElementById('abrir-formulario-contacto');
+
+      function abrirModal(modal, cerrar) {
+        if (!modal) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        if (cerrar) cerrar.focus();
+      }
+      function cerrarModal(modal, botonRetorno) {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        if (botonRetorno) botonRetorno.focus();
+      }
+
+      navAlta?.addEventListener('click', event => {
+        event.preventDefault();
+        abrirModal(modalAlta, cerrarAlta);
+      });
+      navPrueba?.addEventListener('click', event => {
+        event.preventDefault();
+        // Reutiliza la ficha de contacto existente; al cerrarla se vuelve a la cabecera.
+        const modalContacto = document.getElementById('modal-contacto');
+        if (modalContacto) modalContacto.dataset.volverCabecera = 'true';
+        if (abrirContacto) abrirContacto.click();
+      });
+      cerrarAlta?.addEventListener('click', () => cerrarModal(modalAlta, navAlta));
+      modalAlta?.addEventListener('click', event => {
+        if (event.target === modalAlta) cerrarModal(modalAlta, navAlta);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modalAlta?.classList.contains('is-open')) {
+          cerrarModal(modalAlta, navAlta);
+        }
+      });
+    })();
+
+    // Envío de solicitudes de alta a Comunicación mediante el mismo servicio de la ficha de contacto.
+    (() => {
+      const form = document.getElementById('form-alta-socio');
+      const boton = document.getElementById('btn-enviar-alta-socio');
+      const resultado = document.getElementById('resultado-alta-socio');
+      if (!form || !boton || !resultado) return;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const textoOriginal = boton.textContent;
+        boton.disabled = true;
+        boton.textContent = 'Enviando…';
+        resultado.hidden = false;
+        resultado.textContent = 'Enviando tu solicitud. Espera un momento, por favor.';
+
+        const datos = new FormData(form);
+        datos.set('subject', 'Nueva solicitud para hacerse socio - UC Castellar');
+        datos.set('from_name', 'Web UC Castellar - Altas de socios');
+
+        try {
+          const respuesta = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: datos,
+            headers: { 'Accept': 'application/json' }
+          });
+          const contenido = await respuesta.json();
+          const correcto = respuesta.ok && (contenido.success === true || contenido.body?.success === true);
+          if (!correcto) throw new Error(contenido.message || contenido.body?.message || 'No se ha podido enviar la solicitud.');
+
+          resultado.textContent = '¡Solicitud enviada correctamente! Gracias por tu interés en UC Castellar.';
+          resultado.style.color = '#7ed99a';
+          form.reset();
+        } catch (error) {
+          resultado.textContent = 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a uccastellar@gmail.com.';
+          resultado.style.color = '#ffb0a8';
+        } finally {
+          boton.disabled = false;
+          boton.textContent = textoOriginal;
+        }
+      });
+    })();
+
+    // Envía la ficha directamente a Comunicación mediante Web3Forms.
+    (function () {
+      const form = document.getElementById('form-contacto-comunicacion');
+      const boton = document.getElementById('btn-enviar-contacto');
+      const resultado = document.getElementById('resultado-contacto');
+      if (!form || !boton || !resultado) return;
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const textoOriginal = boton.textContent;
+        boton.disabled = true;
+        boton.textContent = 'Enviando…';
+        resultado.hidden = false;
+        resultado.textContent = 'Enviando tu consulta. Espera un momento, por favor.';
+
+        const datos = new FormData(form);
+        datos.set('subject', 'Consulta desde la web de UC Castellar - ' + datos.get('motivo'));
+        datos.set('from_name', 'Web UC Castellar - Contacto');
+
+        try {
+          const respuesta = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: datos,
+            headers: { 'Accept': 'application/json' }
+          });
+          const contenido = await respuesta.json();
+          const correcto = respuesta.ok && (contenido.success === true || contenido.body?.success === true);
+
+          if (!correcto) {
+            throw new Error(contenido.message || contenido.body?.message || 'No se ha podido enviar la consulta.');
+          }
+
+          resultado.textContent = '¡Tu consulta se ha enviado correctamente! Gracias por contactar con UC Castellar.';
+          resultado.style.color = '#7ed99a';
+          form.reset();
+        } catch (error) {
+          resultado.textContent = 'No se ha podido enviar el mensaje en este momento. Comprueba tu conexión e inténtalo de nuevo. Si el problema continúa, contacta por correo en uccastellar@gmail.com.';
+          resultado.style.color = '#ffb0a8';
+        } finally {
+          boton.disabled = false;
+          boton.textContent = textoOriginal;
+        }
+      });
+    })();
+  </script>
+
+  <!-- Ventana emergente con la normativa facilitada -->
+  <div class="normas-dgt-modal" id="normas-dgt-modal" role="dialog" aria-modal="true" aria-labelledby="normas-dgt-titulo" aria-hidden="true">
+    <div class="normas-dgt-dialog">
+      <div class="normas-dgt-head">
+        <h2 class="normas-dgt-title" id="normas-dgt-titulo">Normas de circulación para ciclistas · RGC 2026</h2>
+        <button type="button" class="normas-dgt-close" id="btn-cerrar-normas-dgt" aria-label="Cerrar">×</button>
+      </div>
+      <div class="normas-dgt-content">
+        <h2>Normas de circulación para ciclistas y conductores: guía completa con la reforma del RGC 2026</h2>
+<h3>Reglas de circulación para bicicicletas</h3>
+<p>Respuesta rápida</p>
+<p>Para cumplir las normas de circulación para ciclistas tras el Real Decreto 518/2026, los conductores deben adelantar fuera de poblado reduciendo 20 km/h la velocidad y dejando 1,50 metros laterales, además de guardar 5 metros detrás en ciudad. Los ciclistas ocuparán el centro del carril urbano, el arcén interurbano y llevarán casco obligatorio sin excepciones.</p>
+<p>La llegada del Real Decreto 518/2026, de 24 de junio, cambia las reglas de juego en las vías de España. Esta reforma tiene como gran objetivo proteger a los usuarios vulnerables. Las nuevas reglas buscan una mejor convivencia entre las bicicletas y el resto de vehículos, tanto en ciudad como en carretera. A continuación, te explicamos todos los cambios obligatorios que debes conocer si vas a preparar tu examen o si ya conduces a diario.</p>
+<h3>Claves de convivencia ciclista tras la reforma del RGC 2026</h3>
+<p>En carretera debes bajar tu marcha en 20 km/h y dejar una separación de 1,50 m.</p>
+<p>La bici circula en medio de su carril. El coche debe guardar 5 metros detrás.</p>
+<p>Casco obligatorio en carretera siempre. El reparto urbano exige usar también chaleco.</p>
+<p>Si el primer ciclista entra en el cruce o la rotonda, todo el grupo pasa primero.</p>
+<h3>1. Posición en la vía: por dónde circular en ciudad y carretera</h3>
+<p>La bicicleta es considerada un vehículo. No obstante, su lugar para circular no es igual dentro que fuera de poblado. Para evitar accidentes con peatones y coches, la ley de 2026 separa muy bien estos dos espacios.</p>
+<h4>Circulación en vías urbanas (Artículo 153 del RGC)</h4>
+<p>En ciudad, si no hay un carril bici, el ciclista irá por la calzada. Deberá hacerlo por el centro de su carril si su seguridad lo permite. Esta posición evita que le golpeen con puertas abiertas al pasar y frena los adelantamientos peligrosos en el mismo espacio.</p>
+<p>En calles con varios carriles por sentido, se debe circular por el de la derecha. Solo se usará otro carril para cambiar de dirección o por seguridad. El uso de la vía ciclista es preferente, pero solo resulta obligatorio si está la señal de obligación.</p>
+<p>Como gran avance, los ciclistas pueden avanzar por los lados a los coches parados. El objetivo es que alcancen la zona de espera adelantada. Igualmente, las ciudades pueden autorizar la circulación a doble sentido en las calles limitadas a 30 km/h o menos.</p>
+<h4>Vías de fuera de poblado, autovías y autopistas</h4>
+<p>Fuera de ciudad, las bicis deben usar el arcén derecho si se puede transitar. Si no, ocuparán el borde derecho de la calzada. En bajadas con curvas, pueden entrar en la calzada si lo necesitan para trazar con seguridad (excepto en autovías).</p>
+<p>Se permite ir en fila de dos por el arcén. Sin embargo, deben ir de uno en uno si no hay visibilidad o si causan atascos. Cabe recordar que está prohibido circular por autopistas. En autovías, solo se permite a mayores de 14 años por el arcén, salvo que una señal lo prohíba por seguridad.</p>
+<h3>2. Obligaciones de los conductores de vehículos a motor</h3>
+<p>La reforma del reglamento exige la máxima precaución al resto de usuarios. Un turismo, camión o moto tiene mucha más masa. Por este motivo, el conductor debe seguir pautas muy estrictas al seguir o adelantar a un ciclista.</p>
+<h4>Cómo adelantarlos fuera de poblado (Art. 85.4)</h4>
+<p>En carretera, antes de adelantar a las bicicletas, se debe bajar la velocidad un mínimo de 20 km/h por debajo del límite de la vía. Por ejemplo, en una carretera de 90 km/h, no podrás ir a más de 70 km/h durante la maniobra. Esto busca evitar que el empuje del aire tire al ciclista.</p>
+<p>Asimismo, debes dejar una separación lateral de 1,50 metros como mínimo. Se debe usar el carril contiguo si la calzada tiene varios. Si hay línea continua, se permite invadir el sentido contrario para hacer el paso. Sin embargo, esto solo se hará con total visibilidad y si no viene nadie de frente.</p>
+<h3>3. Preferencias de paso, rotondas y grupos ciclistas</h3>
+<p>Las rotondas y los cruces registran la mayor cantidad de choques. Es clave saber quién tiene la preferencia. A menudo, el automovilista no detecta a tiempo las bicicletas por despistes o por ignorar cómo se mueven en grupo.</p>
+<h4>¿Cuándo tiene prioridad la bicicleta? (Art. 64)</h4>
+<p>Los ciclistas tienen preferencia de paso sobre los vehículos a motor en varios casos:</p>
+<ul class="normas-dgt-list">
+<li><strong>Pasos señalizados:</strong> Al circular por pasos específicos para ellos o por carriles bici.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Giros de otros vehículos:</strong> Cuando un vehículo a motor gira para entrar a otra calle y hay un ciclista cerca.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>En grupo:</strong> Si van en grupo, actúan como una sola unidad. En cuanto el primero inicia el cruce o entra en una glorieta, todo el grupo tiene prioridad. El conductor no puede cortar el paso entre ellos. Para los demás cruces, rigen las señales normales o la regla general de ceder el paso al de la derecha.</li>
+</ul>
+<h3>4. Casco, luces, carga y tasa de alcohol</h3>
+<p>Además de la preferencia, la persona que monta en bicicleta debe llevar un equipamiento de protección en buen estado. Así lo marcan los artículos 18, 22, 118 y 154 de la normativa.</p>
+<h4>Equipo de la bicicleta, luces, pasajeros y prohibiciones</h4>
+<ul class="normas-dgt-list">
+<li><strong>Mecánica e iluminación (Art. 22):</strong> La bicicleta debe llevar timbre y frenos en ambas ruedas. De noche, por túneles o con poca luz, es obligatorio el faro blanco delante y el de color rojo detrás. También debe incorporar un catadióptrico rojo trasero no triangular. Si vas por carretera de noche, debes llevar prendas reflectantes visibles a 150 metros.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Niños y remolques (Art. 154):</strong> El conductor mayor de edad puede llevar a un menor de hasta 22 kg. Deberá hacerlo en un asiento adicional homologado. Se permite arrastrar remolques si dejas un 10 % de margen en el límite de velocidad. No se puede llevar personas dentro del remolque en carretera.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Móviles y cascos:</strong> Está prohibido usar auriculares. Tampoco puedes ir mirando o manipulando el teléfono. La multa es de 200 euros, pero no resta puntos de tu carné.</li>
+</ul>
+<ul class="normas-dgt-list">
+<li><strong>Alcohol y drogas:</strong> Tienes la obligación de someterte a las pruebas si te lo piden. Se aplican las mismas tasas máximas (0,25 mg/l en aire espirado y 0,0 mg/l si el ciclista es menor ).</li>
+</ul>
+<h3>5. Preguntas frecuentes sobre las normas de circulación para ciclistas</h3>
+<h4>¿Cómo debe adelantar un vehículo a un ciclista en carretera tras la reforma de 2026?</h4>
+<p>Fuera de poblado, el conductor que adelanta a un ciclista o grupo de ciclistas debe dejar un espacio lateral libre de al menos 1,50 metros. Como gran novedad del Real Decreto 518/2026, el vehículo a motor está obligado a reducir su velocidad en mínimo 20 km/h por debajo del límite de la vía antes de iniciar y durante la maniobra.</p>
+<h4>¿Es obligatorio el uso del casco y del chaleco reflectante para todos los ciclistas?</h4>
+<p>El casco de protección homologado y abrochado es obligatorio siempre para todos en vías fuera de poblado (ya no hay excepciones por calor). En ciudad, lo deben llevar los menores de 16 años y quienes realicen una actividad laboral (como repartidores). Además, estos trabajadores deben usar un chaleco reflectante de alta visibilidad.</p>
+<h4>¿Por dónde deben circular las bicicletas en ciudad según el nuevo Título VI del RGC?</h4>
+<p>Si no hay un carril bici, las bicicletas deben ir por la calzada y, de forma preferente, por el centro de su carril. Tienen prohibido circular por las aceras (salvo menores de 12 años si la ordenanza local lo permite). Pueden rebasar vehículos detenidos por la derecha o izquierda para llegar a las zonas de espera adelantada.</p>
+<h3>6. Qué exigen la Ley de Tráfico (TRLTSV) y el Reglamento General de Circulación (RGC)</h3>
+<p>Cumplir las normas de circulación para ciclistas evita multas elevadas y protege la seguridad de todos en la vía.</p>
+<p>Exige reducir la velocidad en al menos 20 km/h al rebasar fuera de poblado y dejar 1,50 metros libres de separación lateral. Adelantar de forma peligrosa o sin respetar el margen de seguridad lateral conlleva una multa grave de 200 euros y la detracción de 6 puntos del permiso de conducir.</p>
+<p>Establece el uso del casco de protección obligatorio en carretera sin excepciones para todo el mundo, y en ciudad para los menores de 16 años y profesionales. También fija la posición preferente del ciclista por el centro del carril urbano y la distancia de 5 metros detrás de una bicicleta.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apertura y cierre de la ventana emergente de Normas DGT.
+    (function () {
+      const modal = document.getElementById('normas-dgt-modal');
+      const abrir = document.getElementById('btn-normas-dgt');
+      const cerrar = document.getElementById('btn-cerrar-normas-dgt');
+      if (!modal || !abrir || !cerrar) return;
+
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        abrir.focus();
+      }
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
+
+  <script>
+    // Ampliar cualquier fotografía de la galería en una ventana emergente.
+    (function () {
+      const galeria = document.getElementById('gallery-track');
+      const modal = document.getElementById('gallery-lightbox');
+      const imagenGrande = document.getElementById('gallery-lightbox-image');
+      const pie = document.getElementById('gallery-lightbox-caption');
+      const cerrar = document.getElementById('gallery-lightbox-close');
+      if (!galeria || !modal || !imagenGrande || !cerrar) return;
+
+      let imagenActiva = null;
+
+      function abrirImagen(imagen) {
+        imagenActiva = imagen;
+        imagenGrande.src = imagen.currentSrc || imagen.src;
+        imagenGrande.alt = imagen.alt || 'Fotografía de la galería';
+        const titulo = imagen.closest('.gallery-card')?.querySelector('.gallery-caption h3');
+        pie.textContent = titulo?.textContent?.trim() || imagen.alt || '';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        cerrar.focus();
+      }
+
+      function cerrarImagen() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        imagenGrande.removeAttribute('src');
+        if (imagenActiva) imagenActiva.focus?.();
+        imagenActiva = null;
+      }
+
+      galeria.addEventListener('click', function (event) {
+        const imagen = event.target.closest('img');
+        if (imagen && galeria.contains(imagen)) abrirImagen(imagen);
+      });
+      galeria.addEventListener('keydown', function (event) {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('img')) {
+          event.preventDefault();
+          abrirImagen(event.target);
+        }
+      });
+      cerrar.addEventListener('click', cerrarImagen);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarImagen();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarImagen();
+      });
+    })();
+  </script>
+
+  <script>
+    // Apertura y cierre del mapa para llegar a la Sede Social.
+    (function () {
+      const modal = document.getElementById('modal-como-llegar');
+      const abrir = document.getElementById('btn-como-llegar');
+      const cerrar = document.getElementById('cerrar-como-llegar');
+      if (!modal || !abrir || !cerrar) return;
+
+      function abrirModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+        cerrar.focus();
+      }
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+        abrir.focus();
+      }
+
+      abrir.addEventListener('click', abrirModal);
+      cerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) cerrarModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) cerrarModal();
+      });
+    })();
+  </script>
+
+
+  <script>
+    // Selector de tema: conserva la elección en este dispositivo.
+    (function () {
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const saved = localStorage.getItem('uc-castellar-theme');
+      const initial = saved === 'light' ? 'light' : 'dark';
+
+      function applyTheme(theme) {
+        const light = theme === 'light';
+        root.setAttribute('data-theme', light ? 'light' : 'dark');
+        if (button) {
+          button.setAttribute('aria-pressed', light ? 'true' : 'false');
+          button.setAttribute('aria-label', light ? 'Cambiar a modo noche' : 'Cambiar a modo día');
+          button.innerHTML = light
+            ? '<span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-label">Modo noche</span>'
+            : '<span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-label">Modo día</span>';
+        }
+        if (metaTheme) metaTheme.setAttribute('content', light ? '#f3f5f7' : '#0b0d10');
+      }
+
+      applyTheme(initial);
+      if (button) button.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('uc-castellar-theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
